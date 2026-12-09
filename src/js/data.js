@@ -1,11 +1,13 @@
 // ===== 當季設定：換季只要改這裡 =====
-// SEASON.key：'pear'（秋季・梨山甘露梨）或 'peach'（夏季・梨山上海蜜水蜜桃）
-// 明年夏天換回水蜜桃：key 改 'peach'、把下方水蜜桃各規格 inStock 改回 true
+// SEASON.key：'persimmon'（冬季・梨山甜柿）、'pear'（秋季・梨山甘露梨）或 'peach'（夏季・梨山上海蜜水蜜桃）
+// 換季：改 key，並把該季商品的 inStock 改回 true（各頁文案另需更新）
 const SEASON = {
-  key: 'pear',
-  fruit: '甘露梨',
-  fullName: '梨山甘露梨',
-  emoji: '🍐'
+  key: 'persimmon',
+  fruit: '甜柿',
+  fullName: '梨山富有甜柿',
+  emoji: '🧡',
+  // 下單成功頁的出貨說明
+  shipNote: '我們核對後依訂單順序陸續出貨，出貨當天提供黑貓宅配單號'
 };
 
 // 本季是否完售：true = 停收新訂單（匯款回報與對帳照常運作）
@@ -14,6 +16,15 @@ const SOLD_OUT = false;
 // ===== 運費（同一配送地址單筆訂單，依產季設定）=====
 // freeFrom：滿幾盒免運；freeEvery：幾的倍數免運（餘數盒數依 tiers 計費）
 const SHIPPING_RULES = {
+  // 甜柿：同一地址 3 的倍數（3、6、9、12…盒）免運，其餘每盒 100 元
+  persimmon: {
+    label: '運費',
+    freeEvery: 3,
+    tiers: [
+      { upTo: 1, fee: 100 },
+      { upTo: 2, fee: 200 }
+    ]
+  },
   // 甘露梨：1～2盒 150 元、同一地址 3 盒以上免運
   pear: {
     label: '運費',
@@ -38,7 +49,98 @@ const SHIPPING = SHIPPING_RULES[SEASON.key];
 // ===== 商品資料（依產季分組）=====
 // spec/size/badge/flag/limited/note 給首頁卡片與價目表使用；price 為 null 代表價格確認中
 const PRODUCT_LINES = {
-  // 秋季：梨山甘露梨
+  // 冬季：梨山富有甜柿（2026：通勝果園報價，現貨）
+  persimmon: [
+    {
+      id: 41,
+      spec: "12粒裝",
+      size: "7A・每顆約6～7兩",
+      badge: "🏠 自家吃首選",
+      img: "src/img/persimmon-box.svg",
+      photo: "src/img/photo-persimmon-hand.jpg",
+      name: "梨山甜柿 12粒裝",
+      emoji: "🧡",
+      price: 700,
+      unit: "盒（12粒，7A・每顆約6～7兩）",
+      category: "甜柿",
+      origin: "台中梨山",
+      description: "7A 規格，每顆約6～7兩，一盒12顆分量十足，全家天天都有得吃。富有甜柿不用脫澀，削皮就能吃，口感清脆、甜度高。",
+      tags: ["自家吃", "梨山產地", "現貨"],
+      inStock: true
+    },
+    {
+      id: 42,
+      spec: "10粒裝",
+      size: "8A・每顆約7～8兩",
+      badge: "🧡 分量剛好",
+      img: "src/img/persimmon-pair.svg",
+      photo: "src/img/photo-persimmon-10box.jpg",
+      name: "梨山甜柿 10粒裝",
+      emoji: "🧡",
+      price: 800,
+      unit: "盒（10粒，8A・每顆約7～8兩）",
+      category: "甜柿",
+      origin: "台中梨山",
+      description: "8A 規格，每顆約7～8兩，比12粒裝大一號，自家吃、分送親友都剛剛好。",
+      tags: ["分量剛好", "梨山產地", "現貨"],
+      inStock: true
+    },
+    {
+      id: 43,
+      spec: "10大裝",
+      size: "9A・每顆約8～9兩",
+      badge: "✨ 大果",
+      img: "src/img/persimmon-pair.svg",
+      photo: "src/img/photo-persimmon-10box.jpg",
+      name: "梨山甜柿 10大裝",
+      emoji: "🧡",
+      price: 900,
+      unit: "盒（10粒，9A・每顆約8～9兩）",
+      category: "甜柿",
+      origin: "台中梨山",
+      description: "9A 規格，每顆約8～9兩，顆顆飽滿，一盒10顆排得滿滿的。",
+      tags: ["大果", "梨山產地", "現貨"],
+      inStock: true
+    },
+    {
+      id: 44,
+      spec: "8粒裝",
+      size: "10A・每顆約9～10兩",
+      badge: "🎁 送禮首選",
+      img: "src/img/persimmon-sparkle.svg",
+      photo: "src/img/photo-persimmon-8box.jpg",
+      name: "梨山甜柿 8粒裝",
+      emoji: "🧡",
+      price: 1000,
+      unit: "盒（8粒，10A・每顆約9～10兩）",
+      category: "甜柿",
+      origin: "台中梨山",
+      description: "10A 規格，每顆約9～10兩，果形端正、色澤橘紅，送禮大方又有面子。",
+      tags: ["送禮首選", "梨山產地", "現貨"],
+      inStock: true
+    },
+    {
+      id: 45,
+      spec: "8大裝",
+      size: "11A・每顆10兩以上",
+      badge: "👑 頂級限量",
+      limited: true,
+      note: "數量限定・售完為止",
+      img: "src/img/persimmon-crown.svg",
+      photo: "src/img/photo-persimmon-8box.jpg",
+      name: "梨山甜柿 8大裝",
+      emoji: "🧡",
+      price: 1100,
+      unit: "盒（8粒，11A・每顆10兩以上）",
+      category: "甜柿",
+      origin: "台中梨山",
+      description: "11A 頂級規格，每顆10兩以上，數量限定。放在掌心沉甸甸，是甜柿裡的天花板。※ 數量限定，售完為止。",
+      tags: ["限量", "頂級", "現貨"],
+      inStock: true
+    }
+  ],
+
+  // 秋季：梨山甘露梨（2026 產季已結束）
   pear: [
     // 2026 梨山甘露梨禮盒：售價 = 通勝果園報價 + 100；10 月上旬起陸續採收，採預購
     {
@@ -56,7 +158,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約10～12兩（約375～450公克），一盒10顆分量十足，全家天天都有得吃。梨山高山甘露梨，果肉細緻、清甜多汁，冰過更爽口。",
       tags: ["自家吃", "梨山產地", "預購中"],
-      inStock: true
+      inStock: false
     },
     {
       id: 32,
@@ -73,7 +175,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約12～14兩，比10粒裝大一號，自家吃、分送親友都剛剛好。咬下清脆多汁、甜而不膩。",
       tags: ["分量剛好", "梨山產地", "預購中"],
-      inStock: true
+      inStock: false
     },
     {
       id: 33,
@@ -90,7 +192,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約14～16兩，將近1台斤，顆顆飽滿，一刀切下汁水直流。",
       tags: ["大果", "梨山產地", "預購中"],
-      inStock: true
+      inStock: false
     },
     {
       id: 34,
@@ -107,7 +209,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約16～18兩，超過1台斤的大果，8顆排滿一盒，打開就是滿滿的份量感。",
       tags: ["大果", "梨山產地", "預購中"],
-      inStock: true
+      inStock: false
     },
     {
       id: 35,
@@ -124,7 +226,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約18～20兩，大果禮盒的入門款，6顆整齊排好，送禮大方又實在。",
       tags: ["送禮首選", "梨山產地", "預購中"],
-      inStock: true
+      inStock: false
     },
     {
       id: 36,
@@ -141,7 +243,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約20～22兩，果形端正飽滿，禮盒打開就是滿滿的誠意。",
       tags: ["送禮", "梨山產地", "預購中"],
-      inStock: true
+      inStock: false
     },
     {
       id: 37,
@@ -158,7 +260,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約22～24兩，一手快要握不住的大果，秋天送禮最有面子。",
       tags: ["特大果", "梨山產地", "預購中"],
-      inStock: true
+      inStock: false
     },
     {
       id: 38,
@@ -175,7 +277,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約24～26兩，將近1公斤的特大果，放在掌心沉甸甸。",
       tags: ["特大果", "梨山產地", "預購中"],
-      inStock: true
+      inStock: false
     },
     {
       id: 39,
@@ -192,7 +294,7 @@ const PRODUCT_LINES = {
       origin: "台中梨山",
       description: "每顆約26～28兩（約1公斤），全系列最大的頂級規格，是甘露梨裡的天花板。",
       tags: ["頂級", "約1公斤", "預購中"],
-      inStock: true
+      inStock: false
     }
   ],
 
@@ -292,6 +394,63 @@ const fruitsData = PRODUCT_LINES[SEASON.key];
 
 // ===== 水果知識庫（依產季分組）=====
 const KNOWLEDGE = {
+  persimmon: [
+    {
+      id: 201,
+      fruit: "甜柿",
+      emoji: "🧡",
+      title: "怎麼挑最好吃的甜柿",
+      category: "挑選技巧",
+      content: "好的甜柿看三件事：果皮橘紅有光澤、果形飽滿端正、頂上的萼片完整沒有脫落。同樣大小，拿起來越沉的越多汁。富有甜柿是「甜柿」品種，不需要脫澀，熟了就能直接吃。",
+      tips: ["果皮橘紅、有光澤", "萼片完整、果皮沒有碰傷", "同樣大小，越沉的越多汁"]
+    },
+    {
+      id: 202,
+      fruit: "甜柿",
+      emoji: "❄️",
+      title: "甜柿怎麼保存",
+      category: "保存方法",
+      content: "收到就能吃。喜歡清脆口感的，用塑膠袋包好放冰箱冷藏，可以保持脆度、減少水分流失；喜歡軟一點的，放室溫幾天，果肉會慢慢變軟變甜。",
+      tips: ["喜歡脆的：包好冷藏", "喜歡軟的：室溫放幾天", "吃之前再清洗"]
+    },
+    {
+      id: 203,
+      fruit: "甜柿",
+      emoji: "🔪",
+      title: "甜柿怎麼吃最對味",
+      category: "吃法推薦",
+      content: "最簡單的吃法：洗淨削皮，像切蘋果一樣切塊，一口咬下清脆又甜。也可以切片拌進沙拉、搭配優格，或冰過再吃，冬天的水果盤一定要有它。",
+      tips: ["削皮切塊，脆甜最直接", "切片拌沙拉、配優格", "冰過再吃更清爽"]
+    },
+    {
+      id: 204,
+      fruit: "甜柿",
+      emoji: "⚖️",
+      title: "7A、8A……是什麼意思",
+      category: "常見疑問",
+      content: "甜柿依單顆大小分級，數字越大、果實越大：7A 每顆約6～7兩，一路到 11A 每顆10兩以上。1台斤 = 16兩 = 600公克，1兩 = 37.5公克。重量為梨山慣例的秤重，可能有些微誤差，有疑問直接告訴我們。",
+      tips: ["7A 約6～7兩，11A 10兩以上", "1台斤 = 16兩 = 600公克", "有疑問直接 LINE 我們"]
+    },
+    {
+      id: 205,
+      fruit: "甜柿",
+      emoji: "🏔️",
+      title: "梨山甜柿的產地故事",
+      category: "產地故事",
+      content: "梨山高海拔、冬天冷涼、日夜溫差大，果實長得慢，甜分有時間慢慢累積。秋冬是甜柿的產季，橘紅色的果實掛滿枝頭，是梨山冬天最溫暖的風景。",
+      tips: ["日夜溫差大，甜分慢慢累積", "秋冬限定，一年一收", "賣完就要再等一年"]
+    },
+    {
+      id: 206,
+      fruit: "甜柿",
+      emoji: "💪",
+      title: "甜柿的營養",
+      category: "營養知識",
+      content: "甜柿富含膳食纖維與維生素 C，橘紅色的果肉也含有胡蘿蔔素。口感清脆、甜度高，是冬天大人小孩都喜歡的水果。",
+      tips: ["富含膳食纖維", "含維生素 C 與胡蘿蔔素", "飯後一片，清甜爽口"]
+    }
+  ],
+
   pear: [
     {
       id: 101,

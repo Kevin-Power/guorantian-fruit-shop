@@ -6,7 +6,7 @@
   <title>購物車 - 果然甜</title>
   <meta name="description" content="果然甜購物車 — 確認您預購的梨山當季水果，產地直送到府。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=19">
+  <link rel="stylesheet" href="src/css/style.css?v=20">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -15,11 +15,11 @@
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://guorantian-fruit-shop.onrender.com/cart.html">
   <meta property="og:url" content="https://guorantian-fruit-shop.onrender.com/cart.html">
-  <meta property="og:image" content="https://guorantian-fruit-shop.onrender.com/src/img/og-pear.jpg">
+  <meta property="og:image" content="https://guorantian-fruit-shop.onrender.com/src/img/og-persimmon.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://guorantian-fruit-shop.onrender.com/src/img/og-pear.jpg">
+  <meta name="twitter:image" content="https://guorantian-fruit-shop.onrender.com/src/img/og-persimmon.jpg">
 </head>
 <body data-no-cartbar>
 
@@ -32,7 +32,7 @@
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html" class="nav-link">首頁</a></li>
         <li><a href="products.html" class="nav-link">當季選購</a></li>
-        <li><a href="index.html#quick-order" class="nav-link nav-cta">🍐 預購甘露梨</a></li>
+        <li><a href="index.html#quick-order" class="nav-link nav-cta">🧡 訂購甜柿</a></li>
         <li><a href="info.html" class="nav-link">水果知識</a></li>
         <li><a href="about.html" class="nav-link">關於我們</a></li>
         <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
@@ -61,8 +61,8 @@
         <div class="empty-cart">
           <div class="empty-cart-icon">🛒</div>
           <h3>購物車是空的</h3>
-          <p>還沒有選好規格嗎？快去看看當季的梨山甘露梨！</p>
-          <a href="products.html" class="btn btn-primary">🍐 前往選購</a>
+          <p>還沒有選好規格嗎？快去看看當季的梨山甜柿！</p>
+          <a href="products.html" class="btn btn-primary">🧡 前往選購</a>
         </div>
       </div>
 
@@ -94,9 +94,9 @@
           <div id="freeShippingHint" style="font-size:0.82rem;color:#888;text-align:center;margin-top:8px;padding:8px;background:#f5f5f5;border-radius:8px;"></div>
           <div style="margin-top:12px;padding:12px;background:#FFF8F4;border-radius:8px;font-size:0.8rem;color:#6B4E3D;line-height:1.8;">
             <strong>🚚 運費與出貨</strong><br>
-            🍬 1～2盒：運費 150 元<br>
-            🍬 同一配送地址 3 盒以上：免運費<br>
-            📦 預計 10 月上旬起陸續採收，依訂單順序出貨，出貨前會先通知您
+            🍬 1盒：運費 100 元｜2盒：運費 200 元<br>
+            🍬 同一地址 3、6、9、12 盒：免運費（多出的盒數每盒 100 元）<br>
+            📦 現貨供應，依訂單順序陸續出貨
           </div>
           <button class="checkout-btn" onclick="showCheckoutForm()">
             🎉 前往結帳
@@ -162,8 +162,8 @@
     </div>
   </footer>
 
-  <script src="src/js/data.js?v=10"></script>
-  <script src="src/js/cart.js?v=9"></script>
+  <script src="src/js/data.js?v=11"></script>
+  <script src="src/js/cart.js?v=11"></script>
   <script src="src/js/order-sync.js?v=5"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -467,7 +467,7 @@
                   收件地址：${order.customer.address}<br>
                   警衛室代收：${order.customer.guard || '未填寫'}<br>
                   訂單金額：<strong style="color:#E8845A;font-size:1.1rem;">NT$ ${order.total.toLocaleString()}</strong><br>
-                  出貨安排：匯款回報後 1 個工作天內完成核對，依採收狀況及訂單順序陸續出貨；出貨當天提供黑貓宅配單號<br>
+                  出貨安排：匯款回報後 1 個工作天內完成核對，依訂單順序陸續出貨；出貨當天提供黑貓宅配單號<br>
                   <span style="font-size:0.82rem;color:#888;">※ 宅配旺季貨量較大，恕無法指定到貨日期、無法保證隔日送達。收到商品後請第一時間開箱檢查，如有問題請儘速與我們聯繫。</span>
                 </div>
               </div>

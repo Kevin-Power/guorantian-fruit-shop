@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -26 450 606" width="450" height="606">
+  <title>梨山甜柿</title>
+  <defs>
+    <radialGradient id="mg" cx="40%" cy="36%" r="76%">
+      <stop offset="0%" stop-color="#FFCB8E"/>
+      <stop offset="56%" stop-color="#F59443"/>
+      <stop offset="100%" stop-color="#DE6F2C"/>
+    </radialGradient>
+  </defs>
+  <!-- 葉子（藍綠，呼應設計師水蜜桃） -->
+  <g transform="translate(232 226) scale(1.15) translate(-250 -152)">
+    <path d="M 250 156 C 288 118 350 100 408 114 C 384 160 316 186 252 162 Z" fill="#5F9A8A"/>
+    <path d="M 258 156 C 302 140 352 124 398 117" fill="none" stroke="#B9DCD0" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 292 146 L 280 132 M 324 136 L 314 120 M 356 128 L 348 114 M 300 146 L 310 160 M 334 136 L 346 150 M 364 128 L 376 140" fill="none" stroke="#B9DCD0" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- 果身 -->
+  <path d="M 225.0 275.1 C 306.9 263.9 394.3 271.9 405.2 348.7 C 414.3 409.6 403.4 483.3 356.0 518.5 C 310.5 548.9 139.5 548.9 94.0 518.5 C 46.6 483.3 35.7 409.6 44.8 348.7 C 55.7 271.9 143.1 263.9 225.0 275.1 Z" fill="url(#mg)" stroke="#FCEBD2" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M 70 340 C 74 306 92 280 120 264" fill="none" stroke="#FFE9CC" stroke-width="8" stroke-linecap="round" opacity="0.95"/>
+  <circle cx="112" cy="296" r="7" fill="#FFE9CC"/>
+  <circle cx="134" cy="282" r="3.5" fill="#FFE9CC"/>
+  <!-- 萼片與果梗 -->
+  <ellipse cx="177.7" cy="271.9" rx="54.6" ry="21.8" transform="rotate(-12 177.7 271.9)" fill="#7FA650"/><ellipse cx="272.3" cy="271.9" rx="54.6" ry="21.8" transform="rotate(12 272.3 271.9)" fill="#7FA650"/><ellipse cx="203.2" cy="252.7" rx="38.2" ry="18.2" transform="rotate(-55 203.2 252.7)" fill="#7FA650"/><ellipse cx="246.8" cy="252.7" rx="38.2" ry="18.2" transform="rotate(55 246.8 252.7)" fill="#7FA650"/>
+  <path d="M 225 262 L 230 238" stroke="#6B4423" stroke-width="12" stroke-linecap="round"/>
+  <!-- 臉 -->
+  <ellipse cx="156" cy="432" rx="25" ry="16" fill="#F48C86" opacity="0.75"/>
+  <ellipse cx="298" cy="442" rx="25" ry="16" fill="#F48C86" opacity="0.75"/>
+  <circle cx="190" cy="394" r="6.5" fill="#2A2420"/>
+  <circle cx="264" cy="404" r="6.5" fill="#2A2420"/>
+  <path d="M 209 390 C 206 420 214 436 229 435 C 243 434 249 421 247 403" fill="none" stroke="#2A2420" stroke-width="6" stroke-linecap="round"/>
+</svg>
