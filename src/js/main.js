@@ -217,7 +217,7 @@ function showHomeOrderSuccess(order) {
     <div style="max-width:620px;margin:0 auto;background:white;border:2px solid #7BAE84;border-radius:20px;padding:32px 28px;text-align:center;box-shadow:0 12px 40px rgba(123,174,132,0.2);">
       <div style="font-size:3.2rem;margin-bottom:8px;">🎉</div>
       <h2 style="font-size:1.5rem;font-weight:900;margin-bottom:6px;">訂單成立！</h2>
-      <p style="color:#666;font-size:0.9rem;margin-bottom:20px;">請於 <strong>3 天內</strong>完成匯款，我們核對後依採收狀況及訂單順序出貨，出貨前會先通知您，出貨當天提供黑貓宅配單號</p>
+      <p style="color:#666;font-size:0.9rem;margin-bottom:20px;">請於 <strong>3 天內</strong>完成匯款，${SEASON.shipNote}</p>
       <div style="background:#FFF8F4;border-radius:12px;padding:16px;text-align:left;font-size:0.9rem;color:#555;line-height:2;margin-bottom:14px;">
         訂單編號：<strong>${order.orderNo}</strong><br>
         ${order.items.map(i => `${i.emoji} ${i.name} × ${i.quantity}盒`).join('<br>')}<br>

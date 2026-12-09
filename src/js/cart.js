@@ -156,7 +156,7 @@ function createProductCard(fruit, showAddToCart = true) {
         <h3 class="product-name">${fruit.name}</h3>
         <div class="product-meta">
           <span>📍 ${fruit.origin}</span>
-          <span>🏔️ 海拔2000公尺</span>
+          <span>🏔️ 高山產地</span>
         </div>
         <p class="product-desc">${fruit.description.substring(0, 50)}...</p>
         <div class="product-footer">
