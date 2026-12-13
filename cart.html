@@ -6,7 +6,7 @@
   <title>購物車 - 果然甜</title>
   <meta name="description" content="果然甜購物車 — 確認您選購的梨山當季水果，產地直送到府。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=22">
+  <link rel="stylesheet" href="src/css/style.css?v=23">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html" class="nav-link">首頁</a></li>
         <li><a href="products.html" class="nav-link">當季選購</a></li>
-        <li><a href="index.html#quick-order" class="nav-link nav-cta">🧡 訂購甜柿</a></li>
+        <li><a href="index.html#quick-order" class="nav-link nav-cta"><img class="ico" src="src/img/persimmon-icon.svg" alt="" width="20" height="20">訂購甜柿</a></li>
         <li><a href="info.html" class="nav-link">水果知識</a></li>
         <li><a href="about.html" class="nav-link">關於我們</a></li>
         <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
@@ -62,7 +62,7 @@
           <div class="empty-cart-icon">🛒</div>
           <h2 class="empty-cart-title">購物車是空的</h2>
           <p>還沒有選好規格嗎？快去看看當季的梨山甜柿！</p>
-          <a href="products.html" class="btn btn-primary">🧡 前往選購</a>
+          <a href="products.html" class="btn btn-primary">前往選購</a>
         </div>
       </div>
 
@@ -162,8 +162,8 @@
     </div>
   </footer>
 
-  <script src="src/js/data.js?v=11"></script>
-  <script src="src/js/cart.js?v=12"></script>
+  <script src="src/js/data.js?v=12"></script>
+  <script src="src/js/cart.js?v=13"></script>
   <script src="src/js/order-sync.js?v=5"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -331,7 +331,7 @@
                   <label for="coNote" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">備註（選填）</label>
                   <textarea id="coNote" placeholder="如有特殊需求請在此說明（如送禮需求等；宅配旺季恕無法指定到貨日期）" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;min-height:80px;resize:vertical;font-family:inherit;"></textarea>
                 </div>
-                <button type="submit" class="checkout-btn" style="width:100%;margin-top:8px;padding:16px;background:linear-gradient(135deg,#E8845A,#C96A42);color:white;border:none;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;">
+                <button type="submit" class="checkout-btn" style="width:100%;margin-top:8px;padding:16px;background:linear-gradient(135deg,#E07848,#BE562A);color:white;border:none;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;">
                   確認送出訂單
                 </button>
               </form>

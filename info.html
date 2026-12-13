@@ -6,7 +6,7 @@
   <title>水果知識 - 果然甜｜甜柿挑選・保存・吃法</title>
   <meta name="description" content="梨山富有甜柿怎麼挑、怎麼保存、怎麼吃最對味？7A、8A 規格怎麼看？一次看懂。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=22">
+  <link rel="stylesheet" href="src/css/style.css?v=23">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://guorantian-fruit-shop.onrender.com/src/img/og-persimmon.jpg">
-  <script src="src/js/data.js?v=11"></script>
+  <script src="src/js/data.js?v=12"></script>
 </head>
 <body class="page-info">
 
@@ -33,7 +33,7 @@
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html" class="nav-link">首頁</a></li>
         <li><a href="products.html" class="nav-link">當季選購</a></li>
-        <li><a href="index.html#quick-order" class="nav-link nav-cta">🧡 訂購甜柿</a></li>
+        <li><a href="index.html#quick-order" class="nav-link nav-cta"><img class="ico" src="src/img/persimmon-icon.svg" alt="" width="20" height="20">訂購甜柿</a></li>
         <li><a href="info.html" class="nav-link active">水果知識</a></li>
         <li><a href="about.html" class="nav-link">關於我們</a></li>
         <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
@@ -53,7 +53,7 @@
   <section class="page-hero">
     <div class="container page-hero-content">
       <span class="section-badge" style="background:rgba(255,255,255,0.25);color:white;">梨山果園的心得</span>
-      <h1>🧡 甜柿知識庫</h1>
+      <h1><img class="ico-hero" src="src/img/persimmon-sparkle.svg" alt="" width="56" height="56">甜柿知識庫</h1>
       <p>怎麼挑、怎麼保存、怎麼吃最對味——讓每一顆梨山甜柿，都吃在最好吃的時候</p>
     </div>
     <div class="page-wave">
@@ -76,7 +76,7 @@
         grid.innerHTML = fruitKnowledge.map(k => `
           <div class="knowledge-card">
             <div class="knowledge-card-header">
-              <div class="knowledge-emoji">${k.emoji}</div>
+              <div class="knowledge-emoji">${k.icon ? `<img src="${k.icon}" alt="" width="64" height="64">` : k.emoji}</div>
               <div>
                 <h3>${k.title}</h3>
                 <span class="knowledge-category">${k.category}</span>
@@ -166,7 +166,7 @@
       </div>
       <div class="features-grid">
         <div class="feature-card animate-in">
-          <div class="feature-icon">🧡</div>
+          <div class="feature-icon"><img src="src/img/persimmon-icon.svg" alt="" width="56" height="56"></div>
           <h3>收到就能吃</h3>
           <p>富有是甜柿品種，不需要脫澀。收到後先開箱檢查，洗淨削皮就能直接享用</p>
         </div>
@@ -231,7 +231,7 @@
     </div>
   </footer>
 
-  <script src="src/js/cart.js?v=12"></script>
+  <script src="src/js/cart.js?v=13"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const hamburger = document.getElementById('hamburger');
