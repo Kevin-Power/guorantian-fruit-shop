@@ -2455,6 +2455,160 @@ summary.announce-toggle::after { float: none; display: inline-block; vertical-al
   .hero-stats { width: 100%; justify-content: space-around; gap: 12px; padding: 16px 12px; }
 }
 
+/* ============================================================
+   下單流程打磨（結帳表單／購物車／訂單成立）
+   ============================================================ */
+
+/* 表單元件沿用網站字體（瀏覽器預設不會繼承） */
+input, select, textarea, button { font-family: inherit; }
+
+/* 下單表單：圓潤一點的欄位＋清楚的焦點外框 */
+.hc-form input, .hc-form select, .hc-form textarea,
+#checkoutForm input, #checkoutForm select, #checkoutForm textarea,
+#paymentForm input, #paymentForm select, #paymentForm textarea {
+  border-color: #EBCFC0 !important;
+  border-radius: 12px !important;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.hc-form input:focus, .hc-form select:focus, .hc-form textarea:focus,
+#checkoutForm input:focus, #checkoutForm select:focus, #checkoutForm textarea:focus,
+#paymentForm input:focus, #paymentForm select:focus, #paymentForm textarea:focus,
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: #D96B3B !important;
+  box-shadow: 0 0 0 4px rgba(224, 120, 72, 0.2);
+}
+::placeholder { color: #9A8477; opacity: 1; }
+
+/* 主要送出按鈕統一膠囊形 */
+.checkout-btn, .form-submit {
+  border-radius: 50px !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 18px rgba(190, 86, 42, 0.22);
+}
+.checkout-btn:hover, .form-submit:hover { box-shadow: 0 10px 24px rgba(190, 86, 42, 0.3); }
+
+/* 購物車：欄寬不被內容撐爆（修手機橫向捲動） */
+.cart-layout { grid-template-columns: minmax(0, 1fr) 360px; }
+.cart-layout > * { min-width: 0; }
+.cart-items-container, .cart-summary {
+  border: none;
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+}
+.cart-items-container h2, .cart-summary h3 { border-bottom: 1px dashed #F0D9CB; }
+.cart-item { border-bottom: 1px dashed #F0D9CB; }
+.cart-item-info { min-width: 0; }
+.cart-item-name { font-weight: 800; }
+.cart-item-unit { line-height: 1.5; text-wrap: balance; }
+
+/* 購物車商品縮圖：實拍照 */
+picture.cart-item-thumb, .cart-item-thumb { flex-shrink: 0; display: block; }
+.cart-item-thumb img, img.cart-item-thumb {
+  width: 76px; height: 76px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 2px 8px rgba(61, 43, 31, 0.12);
+}
+.cart-item-emoji { width: 76px; height: 76px; border-radius: 16px; background: var(--chip-bg, #FFF1E6); }
+.cart-item-emoji img { width: 56px; height: 56px; }
+
+.qty-btn { border-color: #EBCFC0; color: var(--text-dark); }
+.qty-btn:hover { background: var(--grad-brand); border-color: transparent; }
+.cart-item-remove {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.cart-item-remove:hover { background: #FFECE8; color: #C0392B; transform: none; }
+
+/* 摘要欄：免運提示與運費說明 */
+#freeShippingHint { border-radius: 12px !important; padding: 10px 12px !important; font-weight: 700; line-height: 1.6; }
+.mini-ship {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--chip-bg, #FFF4EC);
+  border-radius: 14px;
+  font-size: 0.82rem;
+  color: #6B4E3D;
+  line-height: 1.7;
+}
+.mini-ship strong { display: block; margin-bottom: 4px; color: var(--text-dark); font-size: 0.86rem; }
+.mini-ship ul { list-style: none; margin: 0; padding: 0; }
+.mini-ship li { position: relative; padding-left: 14px; }
+.mini-ship li::before {
+  content: "";
+  position: absolute; left: 2px; top: 0.72em;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #E8845A;
+}
+
+/* 行內水果圖示在清單裡對齊文字 */
+.ico { vertical-align: -0.22em; margin-right: 6px; }
+
+/* 推薦商品：不足一排時置中 */
+#suggestedProducts {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 340px));
+  justify-content: center;
+}
+
+/* 加入購物車時，右上角按鈕跳一下 */
+@keyframes cart-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18); }
+  70% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+.cart-btn.bump { animation: cart-bump 0.45s ease; }
+
+@media (max-width: 900px) {
+  .cart-layout { grid-template-columns: minmax(0, 1fr); }
+  .cart-summary { position: static; }
+}
+@media (max-width: 600px) {
+  .cart-items-container, .cart-summary { padding: 20px 16px; }
+  /* 商品列改三層：名稱＋移除／規格說明（整行）／數量＋金額 */
+  .cart-item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-areas: "thumb name remove" "thumb unit unit" "thumb qty price";
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: start;
+  }
+  .cart-item > .cart-item-thumb, .cart-item > .cart-item-emoji { grid-area: thumb; }
+  .cart-item-thumb img, img.cart-item-thumb, .cart-item-emoji { width: 64px; height: 64px; border-radius: 14px; }
+  .cart-item-info { display: contents; }
+  .cart-item-name { grid-area: name; margin: 0; align-self: center; }
+  .cart-item-unit { grid-area: unit; margin-bottom: 8px; }
+  .cart-item .qty-control { grid-area: qty; }
+  .cart-item-remove { grid-area: remove; justify-self: end; margin: -6px -8px 0 0; }
+  .cart-item-price { grid-area: price; align-self: center; justify-self: end; font-size: 1.05rem; }
+  /* 結帳表單一律單欄，欄位不擠 */
+  #checkoutForm .form-row { grid-template-columns: 1fr !important; gap: 0 !important; }
+}
+
+/* 特小螢幕（320px 級）：規格卡再收一點，避免橫向捲動 */
+@media (max-width: 350px) {
+  .cart-item {
+    grid-template-columns: 56px minmax(0, 1fr) auto 28px;
+    grid-template-areas: "thumb name name remove" "thumb unit unit unit" "qty qty price price";
+    row-gap: 6px;
+  }
+  .cart-item-name { font-size: 0.95rem; text-wrap: balance; }
+  .cart-item-thumb img, img.cart-item-thumb, .cart-item-emoji { width: 56px; height: 56px; }
+  .qo-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .qo-card { padding: 14px 8px 12px; }
+  .qo-badge { padding: 4px 10px; font-size: 0.7rem; }
+  .qo-qty { gap: 6px; }
+  .qo-qty-btn { width: 34px; height: 34px; }
+  .qo-price { font-size: 1.25rem; }
+  .qo-add { font-size: 0.82rem; padding: 10px 4px; }
+}
+
 /* ---- 尊重「減少動態效果」設定 ---- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

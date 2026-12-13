@@ -138,7 +138,7 @@ function renderHomeCheckout() {
     <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid #F5DDD0;">🧾 訂單摘要</h3>
     ${Cart.items.map(i => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:0.9rem;">
-        <span>${i.emoji} ${i.name} × ${i.quantity}盒</span>
+        <span>${fruitIcon()}${i.name} × ${i.quantity}盒</span>
         <span style="font-weight:700;">NT$ ${(i.price * i.quantity).toLocaleString()}</span>
       </div>`).join('')}
     <div style="border-top:1px dashed #F5DDD0;margin-top:10px;padding-top:10px;font-size:0.9rem;">
@@ -222,9 +222,9 @@ function showHomeOrderSuccess(order) {
       <p style="color:#666;font-size:0.9rem;margin-bottom:20px;">請於 <strong>3 天內</strong>完成匯款，${SEASON.shipNote}</p>
       <div style="background:#FFF8F4;border-radius:12px;padding:16px;text-align:left;font-size:0.9rem;color:#555;line-height:2;margin-bottom:14px;">
         訂單編號：<strong>${order.orderNo}</strong><br>
-        ${order.items.map(i => `${i.emoji} ${i.name} × ${i.quantity}盒`).join('<br>')}<br>
-        運費：${order.shipping === 0 ? '<span style="color:#47774F;font-weight:700;">免運費</span>' : 'NT$ ' + order.shipping}　
-        應付總額：<strong style="color:#B4532A;font-size:1.15rem;">NT$ ${order.total.toLocaleString()}</strong>
+        ${order.items.map(i => `${fruitIcon()}${i.name} × ${i.quantity}盒`).join('<br>')}
+        <div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px dashed #F5DDD0;"><span>運費</span><span>${order.shipping === 0 ? '<span style="color:#47774F;font-weight:700;">免運費</span>' : 'NT$ ' + order.shipping}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-weight:900;color:#B4532A;"><span>應付總額</span><span style="font-size:1.25rem;white-space:nowrap;">NT$ ${order.total.toLocaleString()}</span></div>
       </div>
       <div style="background:linear-gradient(135deg,#3D2B1F,#6B4E3D);border-radius:12px;padding:20px;color:white;text-align:left;margin-bottom:14px;">
         <div style="font-weight:800;margin-bottom:8px;">🏦 匯款資訊</div>
@@ -232,13 +232,13 @@ function showHomeOrderSuccess(order) {
           銀行：<strong>彰化銀行（代碼 009）</strong><br>
           帳號：<strong style="letter-spacing:1.5px;">50679502654300</strong>
         </div>
-        <button onclick="hcCopyAccount(this)" style="margin-top:10px;width:100%;padding:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:8px;color:#FFDAB9;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製帳號</button>
+        <button onclick="hcCopyAccount(this)" style="margin-top:10px;width:100%;padding:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:50px;color:#FFDAB9;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製帳號</button>
       </div>
       <div style="background:#E9F9EE;border:1px solid #06C755;border-radius:12px;padding:16px;margin-bottom:16px;">
         <div style="font-weight:800;color:#047A36;margin-bottom:8px;font-size:0.95rem;">💬 匯款後，LINE 通知我們最快出貨</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-          <button onclick="hcCopyOrder(this)" style="padding:10px 16px;background:white;color:#047A36;border:2px solid #06C755;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
-          <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:#05873B;color:white;border-radius:8px;font-weight:700;text-decoration:none;">💬 開啟 LINE 貼上</a>
+          <button onclick="hcCopyOrder(this)" style="padding:10px 16px;background:white;color:#047A36;border:2px solid #05873B;border-radius:50px;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
+          <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:#05873B;color:white;border-radius:50px;font-weight:700;text-decoration:none;">💬 開啟 LINE 貼上</a>
         </div>
       </div>
       <a href="payment.html?order=${order.orderNo}" style="display:block;padding:13px;background:linear-gradient(135deg,#E07848,#BE562A);color:white;border-radius:50px;font-weight:800;text-decoration:none;margin-bottom:10px;">🏦 匯款完成後，回報末五碼 →</a>

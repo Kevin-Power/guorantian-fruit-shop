@@ -6,6 +6,8 @@ const SEASON = {
   fruit: '甜柿',
   fullName: '梨山富有甜柿',
   emoji: '🧡',
+  // 網頁上用的小圖示（純文字訊息如 LINE 通知仍用 emoji）
+  icon: 'src/img/persimmon-icon.svg',
   // 下單成功頁的出貨說明
   shipNote: '我們核對後依訂單順序陸續出貨，出貨當天提供黑貓宅配單號'
 };
