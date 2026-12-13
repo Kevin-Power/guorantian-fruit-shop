@@ -6,7 +6,7 @@
   <title>聯絡我們 - 果然甜｜訂單查詢・常見問題・合作洽詢</title>
   <meta name="description" content="果然甜聯絡方式與常見問題。訂單查詢、配送問題、退換貨、企業採購，我們隨時為您服務。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=20">
+  <link rel="stylesheet" href="src/css/style.css?v=22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cartCount">0</span>
         </a>
-        <button class="hamburger" id="hamburger">
+        <button class="hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -75,14 +75,14 @@
             <div class="contact-item">
               <div class="contact-item-icon">💬</div>
               <div>
-                <h4>LINE 官方帳號（最快）</h4>
-                <p><a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#06903E;font-weight:700;">加入好友 @084pklgw</a><br>訂購、詢問、匯款確認、到貨通知都在 LINE，小編親自回覆</p>
+                <h3>LINE 官方帳號（最快）</h3>
+                <p><a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#047A36;font-weight:700;">加入好友 @084pklgw</a><br>訂購、詢問、匯款確認、到貨通知都在 LINE，小編親自回覆</p>
               </div>
             </div>
             <div class="contact-item">
               <div class="contact-item-icon">📍</div>
               <div>
-                <h4>聯絡地址</h4>
+                <h3>聯絡地址</h3>
                 <p>台北市中山區農安街4號<br>（產地：台中梨山，無實體門市，恕不提供現場取貨）</p>
               </div>
             </div>
@@ -91,7 +91,7 @@
           <!-- FAQ -->
           <div class="contact-info-card">
             <h2 style="margin-bottom: 6px;">常見問題</h2>
-            <p style="color: #A08070; font-size: 0.9rem; margin-bottom: 20px;">關於訂購與配送，誠實回答每個你想問的問題</p>
+            <p style="color:#7E6252; font-size: 0.9rem; margin-bottom: 20px;">關於訂購與配送，誠實回答每個你想問的問題</p>
             <div style="display: flex; flex-direction: column; gap: 12px;">
 
               <details style="border: 1px solid #F5DDD0; border-radius: 12px; overflow: hidden;">
@@ -101,7 +101,7 @@
                 <div style="padding: 16px; font-size: 0.9rem; color: #6B4E3D; line-height: 1.8; border-top: 1px solid #F5DDD0;">
                   把想要的規格加入購物車，點「前往結帳」填寫收件資料（姓名、電話、地址），送出訂單後頁面會顯示你的<strong>訂單編號</strong>與<strong>匯款帳號資訊</strong>，請記下來。
                   <br><br>
-                  完成匯款後，到「<a href="payment.html" style="color:#E8845A;font-weight:700;">匯款回報</a>」頁面填寫帳號末五碼、匯款金額與日期，我們確認後即安排出貨。全程不需要 Email，有任何問題 LINE 我們（@084pklgw） 最快。
+                  完成匯款後，到「<a href="payment.html" style="color:#B4532A;font-weight:700;">匯款回報</a>」頁面填寫帳號末五碼、匯款金額與日期，我們確認後即安排出貨。全程不需要 Email，有任何問題 LINE 我們（@084pklgw） 最快。
                 </div>
               </details>
 
@@ -128,7 +128,7 @@
                   🧡 甜柿有哪些規格？該怎麼選？
                 </summary>
                 <div style="padding: 16px; font-size: 0.9rem; color: #6B4E3D; line-height: 1.8; border-top: 1px solid #F5DDD0;">
-                  甜柿依單顆大小分成 <strong>5 種規格（7A～11A）</strong>，數字越大、果實越大：從 12粒裝（7A，每顆約 6～7 兩）到 8大裝（11A，每顆 10 兩以上，數量限定）。自家吃選 12粒、10粒裝分量剛好，送禮推薦 8粒、8大裝。各規格價格請見「<a href="products.html" style="color:#E8845A;font-weight:700;">當季選購</a>」。<br><br>
+                  甜柿依單顆大小分成 <strong>5 種規格（7A～11A）</strong>，數字越大、果實越大：從 12粒裝（7A，每顆約 6～7 兩）到 8大裝（11A，每顆 10 兩以上，數量限定）。自家吃選 12粒、10粒裝分量剛好，送禮推薦 8粒、8大裝。各規格價格請見「<a href="products.html" style="color:#B4532A;font-weight:700;">當季選購</a>」。<br><br>
                   ※ 1台斤 = 16兩 = 600公克；重量可能有些微誤差。
                 </div>
               </details>
@@ -158,7 +158,7 @@
                   🏦 匯款後多久會確認出貨？
                 </summary>
                 <div style="padding: 16px; font-size: 0.9rem; color: #6B4E3D; line-height: 1.8; border-top: 1px solid #F5DDD0;">
-                  匯款回報後，我們將於 <strong>1 個工作天內</strong>完成款項核對。訂單確認後，依採收狀況及訂單順序安排出貨；出貨當天會提供黑貓宅配單號，實際到貨時間以物流配送進度為準。
+                  匯款回報後，我們將於 <strong>1 個工作天內</strong>完成款項核對。訂單確認後，依訂單順序安排出貨；出貨當天會提供黑貓宅配單號，實際到貨時間以物流配送進度為準。
                   <br><br>
                   如果回報後 2 個工作天還沒收到確認，可能是匯款資訊有誤，請主動 LINE 我們，小編會第一時間回覆。
                 </div>
@@ -186,8 +186,8 @@
         <div class="contact-form-card" style="text-align:center;">
           <div style="font-size:3.5rem;margin-bottom:12px;">💬</div>
           <h2 style="margin-bottom:8px;">加 LINE，直接跟我們說</h2>
-          <p style="color:#A08070;font-size:0.95rem;line-height:1.8;margin-bottom:24px;">訂單問題、配送查詢、退換貨、企業採購——<br>加入官方帳號傳訊息給我們，小編會親自回覆</p>
-          <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="display:inline-block;padding:16px 40px;background:#06C755;color:white;border-radius:50px;font-size:1.1rem;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(6,199,85,0.35);">💬 加入 LINE 好友 @084pklgw</a>
+          <p style="color:#7E6252;font-size:0.95rem;line-height:1.8;margin-bottom:24px;">訂單問題、配送查詢、退換貨、企業採購——<br>加入官方帳號傳訊息給我們，小編會親自回覆</p>
+          <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="display:inline-block;padding:16px 40px;background:#05873B;color:white;border-radius:50px;font-size:1.1rem;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(6,199,85,0.35);">💬 加入 LINE 好友 @084pklgw</a>
           <div style="margin-top:24px;padding:16px;background:#FFF8F4;border-radius:12px;font-size:0.85rem;color:#6B4E3D;line-height:1.8;text-align:left;">
             💡 <strong>詢問訂單時，請附上你的訂單編號（GRT-開頭）</strong>，我們能更快幫你查詢處理。到貨後如有碰傷、腐壞等品質問題，請於 24 小時內拍照傳給我們。
           </div>
@@ -208,7 +208,7 @@
           </div>
         </div>
         <div class="footer-links">
-          <h4>快速連結</h4>
+          <h2 class="footer-heading">快速連結</h2>
           <ul>
             <li><a href="index.html">首頁</a></li>
             <li><a href="products.html">當季選購</a></li>
@@ -218,7 +218,7 @@
           </ul>
         </div>
         <div class="footer-links">
-          <h4>服務說明</h4>
+          <h2 class="footer-heading">服務說明</h2>
           <ul>
             <li><a href="policy.html#delivery">配送說明</a></li>
             <li><a href="policy.html#returns">退換貨與售後</a></li>
@@ -227,7 +227,7 @@
           </ul>
         </div>
         <div class="footer-contact">
-          <h4>聯絡我們</h4>
+          <h2 class="footer-heading">聯絡我們</h2>
           <p>💬 LINE 官方帳號：<a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@084pklgw</a></p>
           <p>📍 台北市中山區農安街4號</p>
           <p>🏔️ 產地：台中梨山（海拔2000公尺）</p>
@@ -240,7 +240,7 @@
   </footer>
 
   <script src="src/js/data.js?v=11"></script>
-  <script src="src/js/cart.js?v=11"></script>
+  <script src="src/js/cart.js?v=12"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const hamburger = document.getElementById('hamburger');
@@ -248,6 +248,7 @@
       if (hamburger) {
         hamburger.addEventListener('click', () => {
           hamburger.classList.toggle('active');
+          hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
           navMenu.classList.toggle('open');
         });
       }

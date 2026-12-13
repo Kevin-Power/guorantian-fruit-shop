@@ -6,7 +6,7 @@
   <title>購物條款與政策 - 果然甜｜配送・付款・退換貨・隱私權</title>
   <meta name="description" content="果然甜購物條款：配送說明、付款方式、生鮮食品退換貨與售後政策、隱私權政策與業者資訊。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=20">
+  <link rel="stylesheet" href="src/css/style.css?v=22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cartCount">0</span>
         </a>
-        <button class="hamburger" id="hamburger">
+        <button class="hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -69,7 +69,7 @@
         <h2 style="margin-bottom: 12px;">🏪 業者資訊</h2>
         <div style="font-size:0.92rem;color:#6B4E3D;line-height:2;">
           <p>賣場名稱：果然甜（梨山高山水果・季節限定）</p>
-          <p>聯絡方式：LINE 官方帳號 <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#06903E;font-weight:700;">@084pklgw</a>（訂單、售後與申訴皆由此受理，1 個工作天內回覆）</p>
+          <p>聯絡方式：LINE 官方帳號 <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#047A36;font-weight:700;">@084pklgw</a>（訂單、售後與申訴皆由此受理，1 個工作天內回覆）</p>
           <p>聯絡地址：台北市中山區農安街4號</p>
           <p>產地：台中市和平區梨山（海拔約2000公尺）</p>
         </div>
@@ -80,7 +80,7 @@
         <div style="font-size:0.92rem;color:#6B4E3D;line-height:2;">
           <p>1. 本站採<strong>銀行轉帳（先付款後出貨）</strong>：送出訂單後，頁面即顯示彰化銀行（代碼 009）帳號與應付總金額。</p>
           <p>2. 請於<strong>下單後 3 天內</strong>完成匯款，逾期訂單將自動取消，不另通知。</p>
-          <p>3. 匯款後請至「<a href="payment.html" style="color:#E8845A;font-weight:700;">匯款回報</a>」頁填寫帳號末五碼、金額與日期；我們於 <strong>1 個工作天內</strong>完成核對並以 LINE 或簡訊通知。</p>
+          <p>3. 匯款後請至「<a href="payment.html" style="color:#B4532A;font-weight:700;">匯款回報</a>」頁填寫帳號末五碼、金額與日期；我們於 <strong>1 個工作天內</strong>完成核對並以 LINE 或簡訊通知。</p>
           <p>4. 商品售價與運費皆以新台幣計價，下單頁面顯示之總金額即為應付金額，無其他隱藏費用。</p>
         </div>
       </div>
@@ -136,7 +136,7 @@
           </div>
         </div>
         <div class="footer-links">
-          <h4>快速連結</h4>
+          <h2 class="footer-heading">快速連結</h2>
           <ul>
             <li><a href="index.html">首頁</a></li>
             <li><a href="products.html">當季選購</a></li>
@@ -146,7 +146,7 @@
           </ul>
         </div>
         <div class="footer-links">
-          <h4>服務說明</h4>
+          <h2 class="footer-heading">服務說明</h2>
           <ul>
             <li><a href="policy.html#delivery">配送說明</a></li>
             <li><a href="policy.html#returns">退換貨與售後</a></li>
@@ -155,7 +155,7 @@
           </ul>
         </div>
         <div class="footer-contact">
-          <h4>聯絡我們</h4>
+          <h2 class="footer-heading">聯絡我們</h2>
           <p>💬 LINE 官方帳號：<a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@084pklgw</a></p>
           <p>📍 台北市中山區農安街4號</p>
           <p>🏔️ 產地：台中梨山（海拔2000公尺）</p>
@@ -168,7 +168,7 @@
   </footer>
 
   <script src="src/js/data.js?v=11"></script>
-  <script src="src/js/cart.js?v=11"></script>
+  <script src="src/js/cart.js?v=12"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const hamburger = document.getElementById('hamburger');
@@ -176,6 +176,7 @@
       if (hamburger) {
         hamburger.addEventListener('click', () => {
           hamburger.classList.toggle('active');
+          hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
           navMenu.classList.toggle('open');
         });
       }

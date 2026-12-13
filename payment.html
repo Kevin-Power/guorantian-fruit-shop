@@ -6,7 +6,7 @@
   <title>匯款回報 - 果然甜</title>
   <meta name="description" content="果然甜匯款回報頁面 — 完成匯款後請在此填寫匯款資訊，方便我們快速核對出貨。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=20">
+  <link rel="stylesheet" href="src/css/style.css?v=22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cartCount">0</span>
         </a>
-        <button class="hamburger" id="hamburger">
+        <button class="hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -93,8 +93,8 @@
             <div style="font-size:0.9rem;color:#6B4E3D;line-height:1.8;">
               <p style="margin-bottom:12px;">1. 請於下單後 <strong>3 天內</strong> 完成匯款，逾期訂單將自動取消。</p>
               <p style="margin-bottom:12px;">2. 匯款後請填寫右方回報表單，提供帳號末五碼方便我們快速核對。</p>
-              <p style="margin-bottom:12px;">3. 匯款回報後，我們將於 <strong>1 個工作天內</strong>完成款項核對。訂單確認後，依採收狀況及訂單順序安排出貨；<strong>出貨當天會提供黑貓宅配單號</strong>，實際到貨時間以物流配送進度為準。</p>
-              <p>4. 如有任何問題，歡迎加入 <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#06903E;font-weight:700;">LINE 官方帳號 @084pklgw</a> 聯繫我們。</p>
+              <p style="margin-bottom:12px;">3. 匯款回報後，我們將於 <strong>1 個工作天內</strong>完成款項核對。訂單確認後，依訂單順序安排出貨；<strong>出貨當天會提供黑貓宅配單號</strong>，實際到貨時間以物流配送進度為準。</p>
+              <p>4. 如有任何問題，歡迎加入 <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#047A36;font-weight:700;">LINE 官方帳號 @084pklgw</a> 聯繫我們。</p>
             </div>
           </div>
         </div>
@@ -102,43 +102,43 @@
         <!-- 匯款回報表單 -->
         <div class="contact-form-card">
           <h2>填寫匯款資訊</h2>
-          <p style="color:#A08070;font-size:0.9rem;margin-bottom:24px;">請於匯款完成後填寫以下資料</p>
+          <p style="color:#7E6252;font-size:0.9rem;margin-bottom:24px;">請於匯款完成後填寫以下資料</p>
           <form id="paymentForm">
             <div class="form-group" style="margin-bottom:20px;">
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">訂單編號 *</label>
+              <label for="payOrderNo" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">訂單編號 *</label>
               <input type="text" id="payOrderNo" placeholder="GRT-XXXXXXXX" required
                 style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;font-family:inherit;">
               <div id="orderPreview" style="display:none;margin-top:12px;padding:12px;background:#FFF8F4;border-radius:8px;font-size:0.85rem;color:#6B4E3D;line-height:1.7;"></div>
             </div>
             <div class="form-group" style="margin-bottom:20px;">
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款人姓名 *</label>
+              <label for="payName" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款人姓名 *</label>
               <input type="text" id="payName" placeholder="請輸入匯款人姓名" required
                 style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
             </div>
             <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
               <div class="form-group" style="margin-bottom:20px;">
-                <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">帳號末五碼 *</label>
+                <label for="payLast5" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">帳號末五碼 *</label>
                 <input type="text" id="payLast5" placeholder="12345" maxlength="5" pattern="[0-9]{5}" required
                   style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;letter-spacing:2px;font-weight:700;">
               </div>
               <div class="form-group" style="margin-bottom:20px;">
-                <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款金額 *</label>
+                <label for="payAmount" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款金額 *</label>
                 <input type="number" id="payAmount" placeholder="例如 850" required
                   style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
               </div>
             </div>
             <div class="form-group" style="margin-bottom:20px;">
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款日期 *</label>
+              <label for="payDate" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款日期 *</label>
               <input type="date" id="payDate" required
                 style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;font-family:inherit;">
             </div>
             <div class="form-group" style="margin-bottom:20px;">
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款銀行（選填）</label>
+              <label for="payBank" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款銀行（選填）</label>
               <input type="text" id="payBank" placeholder="例如：台灣銀行、郵局"
                 style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
             </div>
             <div class="form-group" style="margin-bottom:20px;">
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">備註（選填）</label>
+              <label for="payNote" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">備註（選填）</label>
               <textarea id="payNote" placeholder="如有其他說明請在此填寫"
                 style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;min-height:60px;resize:vertical;font-family:inherit;"></textarea>
             </div>
@@ -170,7 +170,7 @@
           </div>
         </div>
         <div class="footer-links">
-          <h4>快速連結</h4>
+          <h2 class="footer-heading">快速連結</h2>
           <ul>
             <li><a href="index.html">首頁</a></li>
             <li><a href="products.html">當季選購</a></li>
@@ -180,7 +180,7 @@
           </ul>
         </div>
         <div class="footer-links">
-          <h4>服務說明</h4>
+          <h2 class="footer-heading">服務說明</h2>
           <ul>
             <li><a href="policy.html#delivery">配送說明</a></li>
             <li><a href="policy.html#returns">退換貨與售後</a></li>
@@ -189,7 +189,7 @@
           </ul>
         </div>
         <div class="footer-contact">
-          <h4>聯絡我們</h4>
+          <h2 class="footer-heading">聯絡我們</h2>
           <p>💬 LINE 官方帳號：<a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@084pklgw</a></p>
           <p>📍 台北市中山區農安街4號</p>
           <p>🏔️ 產地：台中梨山（海拔2000公尺）</p>
@@ -202,7 +202,7 @@
   </footer>
 
   <script src="src/js/data.js?v=11"></script>
-  <script src="src/js/cart.js?v=11"></script>
+  <script src="src/js/cart.js?v=12"></script>
   <script src="src/js/order-sync.js?v=5"></script>
   <script>
     const BANK_ACCOUNT = '50679502654300';
@@ -231,6 +231,7 @@
       if (hamburger) {
         hamburger.addEventListener('click', () => {
           hamburger.classList.toggle('active');
+          hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
           navMenu.classList.toggle('open');
         });
       }
@@ -266,7 +267,7 @@
       if (order) {
         preview.style.display = 'block';
         preview.innerHTML = `
-          <div style="font-weight:700;margin-bottom:6px;color:#E8845A;">找到訂單</div>
+          <div style="font-weight:700;margin-bottom:6px;color:#B4532A;">找到訂單</div>
           收件人：${order.customer.name}<br>
           訂單金額：<strong>NT$ ${order.total.toLocaleString()}</strong><br>
           商品：${order.items.map(i => i.emoji + ' ' + i.name).join('、')}<br>
@@ -276,7 +277,7 @@
         document.getElementById('payAmount').value = order.total;
       } else if (orderNo.length >= 6) {
         preview.style.display = 'block';
-        preview.innerHTML = '<span style="color:#E8845A;">找不到此訂單編號，請確認是否正確</span>';
+        preview.innerHTML = '<span style="color:#B4532A;">找不到此訂單編號，請確認是否正確</span>';
       } else {
         preview.style.display = 'none';
       }
@@ -284,9 +285,9 @@
 
     function getStatusText(status) {
       const map = {
-        'pending': '<span style="color:#E8845A;font-weight:700;">待匯款</span>',
+        'pending': '<span style="color:#B4532A;font-weight:700;">待匯款</span>',
         'reported': '<span style="color:#D4A017;font-weight:700;">已回報，待確認</span>',
-        'confirmed': '<span style="color:#7BAE84;font-weight:700;">已確認，準備出貨</span>'
+        'confirmed': '<span style="color:#47774F;font-weight:700;">已確認，準備出貨</span>'
       };
       return map[status] || status;
     }

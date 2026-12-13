@@ -6,7 +6,7 @@
   <title>水果知識 - 果然甜｜甜柿挑選・保存・吃法</title>
   <meta name="description" content="梨山富有甜柿怎麼挑、怎麼保存、怎麼吃最對味？7A、8A 規格怎麼看？一次看懂。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=20">
+  <link rel="stylesheet" href="src/css/style.css?v=22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://guorantian-fruit-shop.onrender.com/src/img/og-persimmon.jpg">
+  <script src="src/js/data.js?v=11"></script>
 </head>
 <body class="page-info">
 
@@ -42,7 +43,7 @@
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cartCount">0</span>
         </a>
-        <button class="hamburger" id="hamburger">
+        <button class="hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -65,7 +66,36 @@
   <!-- 當季水果知識卡片（資料來自 data.js）-->
   <section class="info-section">
     <div class="container">
+      <h2 class="sr-only">水果小知識</h2>
       <div class="knowledge-grid" id="knowledgeGrid"></div>
+      <script>
+    // 直接在容器後面產生知識卡，避免頁面先畫出來再被推動（版面跳動）
+    (() => {
+          const grid = document.getElementById('knowledgeGrid');
+      if (grid) {
+        grid.innerHTML = fruitKnowledge.map(k => `
+          <div class="knowledge-card">
+            <div class="knowledge-card-header">
+              <div class="knowledge-emoji">${k.emoji}</div>
+              <div>
+                <h3>${k.title}</h3>
+                <span class="knowledge-category">${k.category}</span>
+              </div>
+            </div>
+            <div class="knowledge-body">
+              <p>${k.content}</p>
+              <div class="knowledge-tips">
+                <h4>實用小撇步</h4>
+                <ul>
+                  ${k.tips.map(t => `<li>${t}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    })();
+      </script>
     </div>
   </section>
 
@@ -170,7 +200,7 @@
           </div>
         </div>
         <div class="footer-links">
-          <h4>快速連結</h4>
+          <h2 class="footer-heading">快速連結</h2>
           <ul>
             <li><a href="index.html">首頁</a></li>
             <li><a href="products.html">當季選購</a></li>
@@ -180,7 +210,7 @@
           </ul>
         </div>
         <div class="footer-links">
-          <h4>服務說明</h4>
+          <h2 class="footer-heading">服務說明</h2>
           <ul>
             <li><a href="policy.html#delivery">配送說明</a></li>
             <li><a href="policy.html#returns">退換貨與售後</a></li>
@@ -189,7 +219,7 @@
           </ul>
         </div>
         <div class="footer-contact">
-          <h4>聯絡我們</h4>
+          <h2 class="footer-heading">聯絡我們</h2>
           <p>💬 LINE 官方帳號：<a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@084pklgw</a></p>
           <p>📍 台北市中山區農安街4號</p>
           <p>🏔️ 產地：台中梨山（海拔2000公尺）</p>
@@ -201,8 +231,7 @@
     </div>
   </footer>
 
-  <script src="src/js/data.js?v=11"></script>
-  <script src="src/js/cart.js?v=11"></script>
+  <script src="src/js/cart.js?v=12"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const hamburger = document.getElementById('hamburger');
@@ -210,34 +239,11 @@
       if (hamburger) {
         hamburger.addEventListener('click', () => {
           hamburger.classList.toggle('active');
+          hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
           navMenu.classList.toggle('open');
         });
       }
 
-      // Render knowledge cards
-      const grid = document.getElementById('knowledgeGrid');
-      if (grid) {
-        grid.innerHTML = fruitKnowledge.map(k => `
-          <div class="knowledge-card">
-            <div class="knowledge-card-header">
-              <div class="knowledge-emoji">${k.emoji}</div>
-              <div>
-                <h3>${k.title}</h3>
-                <span class="knowledge-category">${k.category}</span>
-              </div>
-            </div>
-            <div class="knowledge-body">
-              <p>${k.content}</p>
-              <div class="knowledge-tips">
-                <h4>實用小撇步</h4>
-                <ul>
-                  ${k.tips.map(t => `<li>${t}</li>`).join('')}
-                </ul>
-              </div>
-            </div>
-          </div>
-        `).join('');
-      }
     });
   </script>
   <!-- LINE 浮動按鈕 -->

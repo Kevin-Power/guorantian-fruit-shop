@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hamburger && navMenu) {
     hamburger.addEventListener('click', () => {
       hamburger.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
       navMenu.classList.toggle('open');
     });
   }
@@ -73,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <tr${f.limited ? ' style="background: #FFF3E8;"' : ''}>
         <td style="padding: 10px 14px; border-bottom: 1px solid #F5DDD0;">⭐️ ${f.spec || f.name}${f.limited ? ' <span style="font-size: 0.78rem; background: #E8845A; color: white; border-radius: 50px; padding: 2px 8px; margin-left: 4px;">限量</span>' : ''}</td>
         <td style="padding: 10px 14px; border-bottom: 1px solid #F5DDD0;">${f.size || f.unit}</td>
-        <td style="padding: 10px 14px; border-bottom: 1px solid #F5DDD0; text-align: right; font-weight: 800; color: #E8845A;">${f.price != null ? f.price.toLocaleString() + ' 元／盒' : '確認中'}</td>
+        <td style="padding: 10px 14px; border-bottom: 1px solid #F5DDD0; text-align: right; font-weight: 800; color:#B4532A;">${f.price != null ? f.price.toLocaleString() + ' 元／盒' : '確認中'}</td>
       </tr>`).join('');
   }
 
@@ -141,11 +142,11 @@ function renderHomeCheckout() {
       </div>`).join('')}
     <div style="border-top:1px dashed #F5DDD0;margin-top:10px;padding-top:10px;font-size:0.9rem;">
       <div style="display:flex;justify-content:space-between;padding:3px 0;"><span>商品小計</span><span>NT$ ${subtotal.toLocaleString()}</span></div>
-      <div style="display:flex;justify-content:space-between;padding:3px 0;"><span>${SHIPPING.label}</span><span>${shipping === 0 ? '<strong style="color:#7BAE84;">免運費</strong>' : 'NT$ ' + shipping}</span></div>
-      <div style="display:flex;justify-content:space-between;padding:10px 0 0;font-size:1.2rem;font-weight:900;color:#E8845A;border-top:2px solid #F5DDD0;margin-top:8px;"><span>應付總額</span><span>NT$ ${total.toLocaleString()}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:3px 0;"><span>${SHIPPING.label}</span><span>${shipping === 0 ? '<strong style="color:#47774F;">免運費</strong>' : 'NT$ ' + shipping}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0 0;font-size:1.2rem;font-weight:900;color:#B4532A;border-top:2px solid #F5DDD0;margin-top:8px;"><span>應付總額</span><span>NT$ ${total.toLocaleString()}</span></div>
     </div>
-    <div style="margin-top:10px;padding:9px 12px;background:#FFF8F4;border-radius:8px;font-size:0.8rem;color:#E8845A;font-weight:700;text-align:center;">${hint}</div>
-    <div style="margin-top:10px;font-size:0.78rem;color:#A08070;line-height:1.7;">💡 想調整數量？回到上方「選好規格」區用 −/＋ 調整，或到 <a href="cart.html" style="color:#E8845A;font-weight:700;">購物車</a> 修改。</div>`;
+    <div style="margin-top:10px;padding:9px 12px;background:#FFF8F4;border-radius:8px;font-size:0.8rem;color:#B4532A;font-weight:700;text-align:center;">${hint}</div>
+    <div style="margin-top:10px;font-size:0.78rem;color:#7E6252;line-height:1.7;">💡 想調整數量？回到上方「選好規格」區用 −/＋ 調整，或到 <a href="cart.html" style="color:#B4532A;font-weight:700;">購物車</a> 修改。</div>`;
 }
 
 function submitHomeOrder() {
@@ -221,8 +222,8 @@ function showHomeOrderSuccess(order) {
       <div style="background:#FFF8F4;border-radius:12px;padding:16px;text-align:left;font-size:0.9rem;color:#555;line-height:2;margin-bottom:14px;">
         訂單編號：<strong>${order.orderNo}</strong><br>
         ${order.items.map(i => `${i.emoji} ${i.name} × ${i.quantity}盒`).join('<br>')}<br>
-        運費：${order.shipping === 0 ? '<span style="color:#7BAE84;font-weight:700;">免運費</span>' : 'NT$ ' + order.shipping}　
-        應付總額：<strong style="color:#E8845A;font-size:1.15rem;">NT$ ${order.total.toLocaleString()}</strong>
+        運費：${order.shipping === 0 ? '<span style="color:#47774F;font-weight:700;">免運費</span>' : 'NT$ ' + order.shipping}　
+        應付總額：<strong style="color:#B4532A;font-size:1.15rem;">NT$ ${order.total.toLocaleString()}</strong>
       </div>
       <div style="background:linear-gradient(135deg,#3D2B1F,#6B4E3D);border-radius:12px;padding:20px;color:white;text-align:left;margin-bottom:14px;">
         <div style="font-weight:800;margin-bottom:8px;">🏦 匯款資訊</div>
@@ -233,14 +234,14 @@ function showHomeOrderSuccess(order) {
         <button onclick="hcCopyAccount(this)" style="margin-top:10px;width:100%;padding:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:8px;color:#FFDAB9;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製帳號</button>
       </div>
       <div style="background:#E9F9EE;border:1px solid #06C755;border-radius:12px;padding:16px;margin-bottom:16px;">
-        <div style="font-weight:800;color:#06903E;margin-bottom:8px;font-size:0.95rem;">💬 匯款後，LINE 通知我們最快出貨</div>
+        <div style="font-weight:800;color:#047A36;margin-bottom:8px;font-size:0.95rem;">💬 匯款後，LINE 通知我們最快出貨</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-          <button onclick="hcCopyOrder(this)" style="padding:10px 16px;background:white;color:#06903E;border:2px solid #06C755;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
-          <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:#06C755;color:white;border-radius:8px;font-weight:700;text-decoration:none;">💬 開啟 LINE 貼上</a>
+          <button onclick="hcCopyOrder(this)" style="padding:10px 16px;background:white;color:#047A36;border:2px solid #06C755;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
+          <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:#05873B;color:white;border-radius:8px;font-weight:700;text-decoration:none;">💬 開啟 LINE 貼上</a>
         </div>
       </div>
       <a href="payment.html?order=${order.orderNo}" style="display:block;padding:13px;background:linear-gradient(135deg,#E8845A,#C96A42);color:white;border-radius:50px;font-weight:800;text-decoration:none;margin-bottom:10px;">🏦 匯款完成後，回報末五碼 →</a>
-      <p style="font-size:0.78rem;color:#A08070;">收到商品請第一時間開箱檢查；品質問題請於 24 小時內拍照 LINE 我們處理</p>
+      <p style="font-size:0.78rem;color:#7E6252;">收到商品請第一時間開箱檢查；品質問題請於 24 小時內拍照 LINE 我們處理</p>
     </div>`;
   section.scrollIntoView({ behavior: 'smooth' });
 }
