@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>購物車 - 果然甜</title>
-  <meta name="description" content="果然甜購物車 — 確認您預購的梨山當季水果，產地直送到府。">
+  <meta name="description" content="果然甜購物車 — 確認您選購的梨山當季水果，產地直送到府。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=20">
+  <link rel="stylesheet" href="src/css/style.css?v=22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <meta property="og:title" content="購物車 - 果然甜">
-  <meta property="og:description" content="果然甜購物車 — 確認您預購的梨山當季水果，產地直送到府。">
+  <meta property="og:description" content="果然甜購物車 — 確認您選購的梨山當季水果，產地直送到府。">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://guorantian-fruit-shop.onrender.com/cart.html">
   <meta property="og:url" content="https://guorantian-fruit-shop.onrender.com/cart.html">
@@ -42,7 +42,7 @@
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cartCount">0</span>
         </a>
-        <button class="hamburger" id="hamburger">
+        <button class="hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -53,14 +53,14 @@
     <div class="container">
       <div style="margin-bottom: 32px;">
         <h1 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 8px;">🛒 我的購物車</h1>
-        <p style="color: #888;">確認商品後即可完成訂購</p>
+        <p style="color:#6B5A50;">確認商品後即可完成訂購</p>
       </div>
 
       <!-- Empty Cart State -->
       <div id="emptyCart" style="display:none;">
         <div class="empty-cart">
           <div class="empty-cart-icon">🛒</div>
-          <h3>購物車是空的</h3>
+          <h2 class="empty-cart-title">購物車是空的</h2>
           <p>還沒有選好規格嗎？快去看看當季的梨山甜柿！</p>
           <a href="products.html" class="btn btn-primary">🧡 前往選購</a>
         </div>
@@ -69,7 +69,7 @@
       <!-- Cart Content -->
       <div id="cartContent" class="cart-layout">
         <div class="cart-items-container">
-          <h2>購物清單 <span id="itemCount" style="font-weight:400;color:#888;font-size:1rem;"></span></h2>
+          <h2>購物清單 <span id="itemCount" style="font-weight:400;color:#6B5A50;font-size:1rem;"></span></h2>
           <div id="cartItemsList"></div>
         </div>
 
@@ -84,14 +84,14 @@
             <span id="shipping">NT$ 0</span>
           </div>
           <div class="summary-row" id="freeShippingRow" style="display:none;">
-            <span style="color: #7BAE84;">🎉 已達免運</span>
-            <span style="color: #7BAE84;">免運費</span>
+            <span style="color:#47774F;">🎉 已達免運</span>
+            <span style="color:#47774F;">免運費</span>
           </div>
           <div class="summary-row total">
             <span>訂單總計</span>
             <span class="price" id="totalAmount">NT$ 0</span>
           </div>
-          <div id="freeShippingHint" style="font-size:0.82rem;color:#888;text-align:center;margin-top:8px;padding:8px;background:#f5f5f5;border-radius:8px;"></div>
+          <div id="freeShippingHint" style="font-size:0.82rem;color:#6B5A50;text-align:center;margin-top:8px;padding:8px;background:#f5f5f5;border-radius:8px;"></div>
           <div style="margin-top:12px;padding:12px;background:#FFF8F4;border-radius:8px;font-size:0.8rem;color:#6B4E3D;line-height:1.8;">
             <strong>🚚 運費與出貨</strong><br>
             🍬 1盒：運費 100 元｜2盒：運費 200 元<br>
@@ -101,7 +101,7 @@
           <button class="checkout-btn" onclick="showCheckoutForm()">
             🎉 前往結帳
           </button>
-          <a href="products.html" style="display:block;text-align:center;margin-top:12px;font-size:0.9rem;color:#888;">
+          <a href="products.html" style="display:block;text-align:center;margin-top:12px;font-size:0.9rem;color:#6B5A50;">
             ← 繼續選購
           </a>
         </div>
@@ -131,7 +131,7 @@
           </div>
         </div>
         <div class="footer-links">
-          <h4>快速連結</h4>
+          <h2 class="footer-heading">快速連結</h2>
           <ul>
             <li><a href="index.html">首頁</a></li>
             <li><a href="products.html">當季選購</a></li>
@@ -141,7 +141,7 @@
           </ul>
         </div>
         <div class="footer-links">
-          <h4>服務說明</h4>
+          <h2 class="footer-heading">服務說明</h2>
           <ul>
             <li><a href="policy.html#delivery">配送說明</a></li>
             <li><a href="policy.html#returns">退換貨與售後</a></li>
@@ -150,7 +150,7 @@
           </ul>
         </div>
         <div class="footer-contact">
-          <h4>聯絡我們</h4>
+          <h2 class="footer-heading">聯絡我們</h2>
           <p>💬 LINE 官方帳號：<a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@084pklgw</a></p>
           <p>📍 台北市中山區農安街4號</p>
           <p>🏔️ 產地：台中梨山（海拔2000公尺）</p>
@@ -163,7 +163,7 @@
   </footer>
 
   <script src="src/js/data.js?v=11"></script>
-  <script src="src/js/cart.js?v=11"></script>
+  <script src="src/js/cart.js?v=12"></script>
   <script src="src/js/order-sync.js?v=5"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -172,6 +172,7 @@
       if (hamburger) {
         hamburger.addEventListener('click', () => {
           hamburger.classList.toggle('active');
+          hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
           navMenu.classList.toggle('open');
         });
       }
@@ -288,37 +289,37 @@
         <div class="container">
           <div style="margin-bottom: 32px;">
             <h1 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 8px;">📝 填寫收件資訊</h1>
-            <p style="color: #888;">請填寫以下資料，我們將盡速為您安排出貨</p>
+            <p style="color:#6B5A50;">請填寫以下資料，我們將盡速為您安排出貨</p>
           </div>
           <div class="cart-layout">
             <div class="cart-items-container">
               <form id="checkoutForm">
                 <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
                   <div class="form-group">
-                    <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件人姓名 *</label>
+                    <label for="coName" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件人姓名 *</label>
                     <input type="text" id="coName" placeholder="請輸入真實姓名" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                   </div>
                   <div class="form-group">
-                    <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">聯絡電話 *</label>
+                    <label for="coPhone" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">聯絡電話 *</label>
                     <input type="tel" id="coPhone" placeholder="0912-345-678" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                   </div>
                 </div>
                 <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
                   <div class="form-group" style="margin-bottom:20px;">
-                    <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">電子郵件（選填）</label>
+                    <label for="coEmail" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">電子郵件（選填）</label>
                     <input type="email" id="coEmail" placeholder="example@email.com" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                   </div>
                   <div class="form-group" style="margin-bottom:20px;">
-                    <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">LINE ID（選填）</label>
+                    <label for="coLineId" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">LINE ID（選填）</label>
                     <input type="text" id="coLineId" placeholder="方便到貨通知與聯繫" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                   </div>
                 </div>
                 <div class="form-group" style="margin-bottom:20px;">
-                  <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件地址 *</label>
+                  <label for="coAddress" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件地址 *</label>
                   <input type="text" id="coAddress" placeholder="請輸入完整收件地址" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                 </div>
                 <div class="form-group" style="margin-bottom:20px;">
-                  <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件處是否有警衛室／管理室可代收？ *</label>
+                  <label for="coGuard" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件處是否有警衛室／管理室可代收？ *</label>
                   <select id="coGuard" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;font-family:inherit;background:white;color:#3D2B1F;">
                     <option value="" disabled selected>請選擇（冷藏配送，這能幫我們順利送達）</option>
                     <option value="有警衛室可代收">🏢 有警衛室／管理室，可代收</option>
@@ -327,7 +328,7 @@
                   </select>
                 </div>
                 <div class="form-group" style="margin-bottom:20px;">
-                  <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">備註（選填）</label>
+                  <label for="coNote" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">備註（選填）</label>
                   <textarea id="coNote" placeholder="如有特殊需求請在此說明（如送禮需求等；宅配旺季恕無法指定到貨日期）" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;min-height:80px;resize:vertical;font-family:inherit;"></textarea>
                 </div>
                 <button type="submit" class="checkout-btn" style="width:100%;margin-top:8px;padding:16px;background:linear-gradient(135deg,#E8845A,#C96A42);color:white;border:none;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;">
@@ -348,14 +349,14 @@
                   <span>商品小計</span><span>NT$ ${subtotal.toLocaleString()}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:0.9rem;">
-                  <span>${SHIPPING.label}</span><span>${shipping === 0 ? '<span style="color:#7BAE84;">免運費</span>' : 'NT$ ' + shipping}</span>
+                  <span>${SHIPPING.label}</span><span>${shipping === 0 ? '<span style="color:#47774F;">免運費</span>' : 'NT$ ' + shipping}</span>
                 </div>
-                <div style="display:flex;justify-content:space-between;padding:12px 0 0;font-size:1.2rem;font-weight:900;border-top:2px solid #F5DDD0;margin-top:8px;color:#E8845A;">
+                <div style="display:flex;justify-content:space-between;padding:12px 0 0;font-size:1.2rem;font-weight:900;border-top:2px solid #F5DDD0;margin-top:8px;color:#B4532A;">
                   <span>應付金額</span><span>NT$ ${total.toLocaleString()}</span>
                 </div>
               </div>
               <div style="margin-top:16px;padding:12px;background:#FFF8F4;border-radius:8px;font-size:0.82rem;color:#6B4E3D;line-height:1.6;">
-                💡 送出訂單後，系統會顯示匯款帳號資訊。<br>完成匯款後請至「匯款回報」頁面填寫匯款資料，我們確認後即安排出貨。<br><br>📌 水果為生鮮食品，依法不適用七日猶豫期；如有碰傷、腐壞等品質問題，請於到貨 24 小時內拍照透過 LINE 聯繫，確認後補寄或退款。送出訂單即表示同意 <a href="policy.html" target="_blank" style="color:#E8845A;font-weight:700;text-decoration:underline;">購物條款與退換貨政策</a>。
+                💡 送出訂單後，系統會顯示匯款帳號資訊。<br>完成匯款後請至「匯款回報」頁面填寫匯款資料，我們確認後即安排出貨。<br><br>📌 水果為生鮮食品，依法不適用七日猶豫期；如有碰傷、腐壞等品質問題，請於到貨 24 小時內拍照透過 LINE 聯繫，確認後補寄或退款。送出訂單即表示同意 <a href="policy.html" target="_blank" style="color:#B4532A;font-weight:700;text-decoration:underline;">購物條款與退換貨政策</a>。
               </div>
             </div>
           </div>
@@ -458,7 +459,7 @@
               <p style="margin-bottom:20px;">感謝您在果然甜選購！請於 <strong>3 天內</strong> 完成匯款，我們確認後將盡速安排出貨。</p>
 
               <div style="background:#FFF8F4;border-radius:12px;padding:20px;margin-bottom:20px;text-align:left;">
-                <div style="font-weight:800;font-size:1rem;margin-bottom:12px;color:#E8845A;">📋 訂單資訊</div>
+                <div style="font-weight:800;font-size:1rem;margin-bottom:12px;color:#B4532A;">📋 訂單資訊</div>
                 <div style="font-size:0.9rem;color:#555;line-height:2;">
                   訂單編號：<strong>${order.orderNo}</strong><br>
                   收件人：${order.customer.name}<br>
@@ -466,9 +467,9 @@
                   ${order.customer.lineId ? 'LINE ID：' + order.customer.lineId + '<br>' : ''}
                   收件地址：${order.customer.address}<br>
                   警衛室代收：${order.customer.guard || '未填寫'}<br>
-                  訂單金額：<strong style="color:#E8845A;font-size:1.1rem;">NT$ ${order.total.toLocaleString()}</strong><br>
+                  訂單金額：<strong style="color:#B4532A;font-size:1.1rem;">NT$ ${order.total.toLocaleString()}</strong><br>
                   出貨安排：匯款回報後 1 個工作天內完成核對，依訂單順序陸續出貨；出貨當天提供黑貓宅配單號<br>
-                  <span style="font-size:0.82rem;color:#888;">※ 宅配旺季貨量較大，恕無法指定到貨日期、無法保證隔日送達。收到商品後請第一時間開箱檢查，如有問題請儘速與我們聯繫。</span>
+                  <span style="font-size:0.82rem;color:#6B5A50;">※ 宅配旺季貨量較大，恕無法指定到貨日期、無法保證隔日送達。收到商品後請第一時間開箱檢查，如有問題請儘速與我們聯繫。</span>
                 </div>
               </div>
 
@@ -493,18 +494,18 @@
               <div style="background:#EDF5EE;border-radius:12px;padding:16px;margin-bottom:20px;text-align:left;">
                 <div style="font-weight:700;font-size:0.9rem;color:#3a7a3a;margin-bottom:8px;">✅ 匯款完成後請回報</div>
                 <p style="font-size:0.85rem;color:#555;line-height:1.6;margin:0;">
-                  完成匯款後，請前往「<a href="payment.html?order=${order.orderNo}" style="color:#E8845A;font-weight:700;text-decoration:underline;">匯款回報</a>」頁面填寫匯款資訊（帳號末五碼、匯款金額、匯款日期），方便我們快速核對出貨。
+                  完成匯款後，請前往「<a href="payment.html?order=${order.orderNo}" style="color:#B4532A;font-weight:700;text-decoration:underline;">匯款回報</a>」頁面填寫匯款資訊（帳號末五碼、匯款金額、匯款日期），方便我們快速核對出貨。
                 </p>
               </div>
 
               <div style="background:#E9F9EE;border:1px solid #06C755;border-radius:12px;padding:16px;margin-bottom:24px;text-align:left;">
-                <div style="font-weight:800;font-size:0.95rem;color:#06903E;margin-bottom:8px;">💬 加 LINE 通知我們，出貨更快！</div>
+                <div style="font-weight:800;font-size:0.95rem;color:#047A36;margin-bottom:8px;">💬 加 LINE 通知我們，出貨更快！</div>
                 <p style="font-size:0.85rem;color:#555;line-height:1.6;margin:0 0 12px;">
                   點「複製訂單內容」，再加入果然甜 LINE 官方帳號，把訂單內容貼給我們，小編會第一時間為您安排。
                 </p>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <button onclick="copyOrderText(this)" style="padding:10px 18px;background:white;color:#06903E;border:2px solid #06C755;border-radius:8px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
-                  <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#06C755;color:white;border-radius:8px;font-size:0.9rem;font-weight:700;text-decoration:none;">💬 開啟 LINE 傳送訂單</a>
+                  <button onclick="copyOrderText(this)" style="padding:10px 18px;background:white;color:#047A36;border:2px solid #06C755;border-radius:8px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
+                  <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#05873B;color:white;border-radius:8px;font-size:0.9rem;font-weight:700;text-decoration:none;">💬 開啟 LINE 傳送訂單</a>
                 </div>
               </div>
 

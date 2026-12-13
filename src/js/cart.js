@@ -137,6 +137,16 @@ function isBuyable(fruit) {
   return fruit.inStock && fruit.price != null && !(typeof SOLD_OUT !== 'undefined' && SOLD_OUT);
 }
 
+// 實拍照：瀏覽器依螢幕自動挑 480／900 寬、支援的話用 WebP
+//（photo-xxx.jpg 旁邊要有 photo-xxx-480.jpg、photo-xxx.webp、photo-xxx-480.webp）
+function photoPicture(src, alt, cls, sizes) {
+  const base = src.replace(/\.jpg$/, '');
+  return `<picture>
+          <source type="image/webp" srcset="${base}-480.webp 480w, ${base}.webp 900w" sizes="${sizes}">
+          <img class="${cls}" src="${src}" srcset="${base}-480.jpg 480w, ${src} 900w" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async">
+        </picture>`;
+}
+
 // 產品卡片生成器
 function createProductCard(fruit, showAddToCart = true) {
   const tagHtml = fruit.tags.map(t => `<span class="tag">${t}</span>`).join('');
@@ -147,7 +157,7 @@ function createProductCard(fruit, showAddToCart = true) {
     <div class="product-card ${!fruit.inStock ? 'out-of-stock' : ''}" data-id="${fruit.id}">
       <div class="product-emoji-wrap ${fruit.photo ? 'has-photo' : ''}">
         ${fruit.photo
-          ? `<img class="product-photo" src="${fruit.photo}" alt="${fruit.name} 出貨實拍" loading="lazy">${fruit.img ? `<img class="product-photo-badge" src="${fruit.img}" alt="">` : ''}`
+          ? `${photoPicture(fruit.photo, fruit.name + ' 實拍', 'product-photo', '(max-width: 600px) 92vw, 360px')}${fruit.img ? `<img class="product-photo-badge" src="${fruit.img}" alt="">` : ''}`
           : fruit.img ? `<img class="product-art" src="${fruit.img}" alt="${fruit.name}">` : `<div class="product-emoji">${fruit.emoji}</div>`}
         ${!fruit.inStock ? '<div class="sold-out-badge">已售完</div>' : ''}
       </div>

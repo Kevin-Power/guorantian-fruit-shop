@@ -10,7 +10,7 @@
   <meta property="og:description" content="梨山富有甜柿，不用脫澀、削皮就能吃。7A～11A 五種規格，現貨產地直送。">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=20">
+  <link rel="stylesheet" href="src/css/style.css?v=22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cartCount">0</span>
         </a>
-        <button class="hamburger" id="hamburger">
+        <button class="hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -166,20 +166,20 @@
         <form id="homeOrderForm" class="hc-form">
           <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
             <div>
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件人姓名 *</label>
+              <label for="hcName" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件人姓名 *</label>
               <input type="text" id="hcName" placeholder="請輸入真實姓名" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
             </div>
             <div>
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">聯絡電話 *</label>
+              <label for="hcPhone" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">聯絡電話 *</label>
               <input type="tel" id="hcPhone" placeholder="0912-345-678" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
             </div>
           </div>
           <div style="margin-top:14px;">
-            <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件地址 *</label>
+            <label for="hcAddress" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件地址 *</label>
             <input type="text" id="hcAddress" placeholder="請輸入完整收件地址" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
           </div>
           <div style="margin-top:14px;">
-            <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件處是否有警衛室可代收？ *</label>
+            <label for="hcGuard" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件處是否有警衛室可代收？ *</label>
             <select id="hcGuard" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;font-family:inherit;background:white;color:#3D2B1F;">
               <option value="" disabled selected>請選擇（冷藏配送，這能幫我們順利送達）</option>
               <option value="有警衛室可代收">🏢 有警衛室／管理室，可代收</option>
@@ -189,20 +189,20 @@
           </div>
           <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">
             <div>
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">LINE ID（選填）</label>
+              <label for="hcLine" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">LINE ID（選填）</label>
               <input type="text" id="hcLine" placeholder="方便到貨通知" style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
             </div>
             <div>
-              <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">Email（選填）</label>
+              <label for="hcEmail" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">Email（選填）</label>
               <input type="email" id="hcEmail" placeholder="example@email.com" style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
             </div>
           </div>
           <div style="margin-top:14px;">
-            <label style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">備註（選填）</label>
+            <label for="hcNote" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">備註（選填）</label>
             <textarea id="hcNote" placeholder="如有特殊需求請說明（宅配旺季恕無法指定到貨日期）" style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;min-height:60px;resize:vertical;font-family:inherit;background:white;"></textarea>
           </div>
           <button type="submit" class="checkout-btn" style="width:100%;margin-top:18px;padding:16px;background:linear-gradient(135deg,#E8845A,#C96A42);color:white;border:none;border-radius:50px;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:inherit;">✅ 確認送出訂單</button>
-          <p style="font-size:0.78rem;color:#A08070;margin-top:10px;text-align:center;line-height:1.7;">送出訂單即表示同意 <a href="policy.html" target="_blank" style="color:#E8845A;font-weight:700;">購物條款與退換貨政策</a>（生鮮食品不適用七日猶豫期）</p>
+          <p style="font-size:0.78rem;color:#7E6252;margin-top:10px;text-align:center;line-height:1.7;">送出訂單即表示同意 <a href="policy.html" target="_blank" style="color:#B4532A;font-weight:700;">購物條款與退換貨政策</a>（生鮮食品不適用七日猶豫期）</p>
         </form>
         <div class="hc-summary" id="hcSummary"></div>
       </div>
@@ -219,7 +219,7 @@
           <p style="margin: 10px 0 0; color: rgba(255,255,255,0.92); font-size: 0.95rem;">現貨供應・依訂單順序陸續出貨</p>
         </div>
         <details>
-          <summary style="padding: 16px 32px; cursor: pointer; font-weight: 800; color: #E8845A; text-align: center; font-size: 0.95rem; user-select: none;">📖 點我展開完整公告內容</summary>
+          <summary style="padding: 16px 32px; cursor: pointer; font-weight: 800; color:#B4532A; text-align: center; font-size: 0.95rem; user-select: none;">📖 點我展開完整公告內容</summary>
           <div style="padding: 8px 32px 36px; font-size: 0.95rem; color: #6B4E3D; line-height: 2;">
           <p style="margin-bottom: 16px;">親愛的朋友們，謝謝大家今年夏天的水蜜桃、秋天的甘露梨一路支持。冬天到了，換<strong>梨山富有甜柿</strong>登場——現貨上市囉！</p>
 
@@ -239,7 +239,7 @@
               <tbody id="announceSpecRows"></tbody>
             </table>
           </div>
-          <p style="font-size: 0.85rem; color: #A08070; margin-bottom: 4px;">※ 11A（8大裝）數量限定，售完為止。1台斤 = 16兩 = 600公克；重量可能有些微誤差。</p>
+          <p style="font-size: 0.85rem; color:#7E6252; margin-bottom: 4px;">※ 11A（8大裝）數量限定，售完為止。1台斤 = 16兩 = 600公克；重量可能有些微誤差。</p>
 
           <h3 style="font-size: 1.1rem; font-weight: 800; color: #3D2B1F; margin: 24px 0 10px;">🚚 運費</h3>
           <p style="margin-bottom: 4px;">🍬 1盒：運費 100 元　｜　🍬 2盒：運費 200 元</p>
@@ -255,7 +255,7 @@
 
           <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
             <a href="#quick-order" class="btn btn-primary">🧡 立即訂購甜柿</a>
-            <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" class="btn" style="background: #06C755; color: white;">💬 LINE 諮詢訂購</a>
+            <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" class="btn" style="background:#05873B; color: white;">💬 LINE 諮詢訂購</a>
           </div>
           </div>
         </details>
@@ -313,21 +313,30 @@
       </div>
       <div class="unbox-grid unbox-three">
         <figure class="unbox-item">
-          <img src="src/img/photo-persimmon-10box.jpg" alt="梨山甜柿 10粒裝禮盒實拍" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="src/img/photo-persimmon-10box-480.webp 480w, src/img/photo-persimmon-10box.webp 900w" sizes="(max-width: 768px) 50vw, 300px">
+            <img src="src/img/photo-persimmon-10box.jpg" srcset="src/img/photo-persimmon-10box-480.jpg 480w, src/img/photo-persimmon-10box.jpg 900w" sizes="(max-width: 768px) 50vw, 300px" alt="梨山甜柿 10粒裝禮盒實拍" loading="lazy" decoding="async">
+          </picture>
           <figcaption>10粒裝系列</figcaption>
         </figure>
         <figure class="unbox-item">
-          <img src="src/img/photo-persimmon-8box.jpg" alt="梨山甜柿 8粒裝禮盒實拍" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="src/img/photo-persimmon-8box-480.webp 480w, src/img/photo-persimmon-8box.webp 900w" sizes="(max-width: 768px) 50vw, 300px">
+            <img src="src/img/photo-persimmon-8box.jpg" srcset="src/img/photo-persimmon-8box-480.jpg 480w, src/img/photo-persimmon-8box.jpg 900w" sizes="(max-width: 768px) 50vw, 300px" alt="梨山甜柿 8粒裝禮盒實拍" loading="lazy" decoding="async">
+          </picture>
           <figcaption>8粒裝系列</figcaption>
         </figure>
         <figure class="unbox-item">
-          <img src="src/img/photo-persimmon-hand.jpg" alt="梨山甜柿單顆實拍" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="src/img/photo-persimmon-hand-480.webp 480w, src/img/photo-persimmon-hand.webp 900w" sizes="(max-width: 768px) 50vw, 300px">
+            <img src="src/img/photo-persimmon-hand.jpg" srcset="src/img/photo-persimmon-hand-480.jpg 480w, src/img/photo-persimmon-hand.jpg 900w" sizes="(max-width: 768px) 50vw, 300px" alt="梨山甜柿單顆實拍" loading="lazy" decoding="async">
+          </picture>
           <figcaption>單顆實拍</figcaption>
         </figure>
       </div>
       <div style="text-align:center;">
         <p style="color:#6B4E3D;margin-bottom:14px;">收到甜柿後，也歡迎拍下你的開箱照傳到 LINE 與我們分享，精選會放上這裡</p>
-        <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="display:inline-block;padding:14px 32px;background:#06C755;color:white;border-radius:50px;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(6,199,85,0.3);">💬 分享我的開箱照</a>
+        <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="display:inline-block;padding:14px 32px;background:#05873B;color:white;border-radius:50px;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(6,199,85,0.3);">💬 分享我的開箱照</a>
       </div>
     </div>
   </section>
@@ -350,7 +359,7 @@
         <details style="border: 1px solid #F5DDD0; border-radius: 12px; overflow: hidden; background: #FFF8F4;">
           <summary style="padding: 16px 20px; font-weight: 700; cursor: pointer; user-select: none;">💳 怎麼付款？</summary>
           <div style="padding: 16px 20px; font-size: 0.92rem; color: #6B4E3D; line-height: 1.9; border-top: 1px solid #F5DDD0; background: white;">
-            銀行轉帳。送出訂單後頁面會顯示<strong>彰化銀行（009）帳號與應付金額</strong>，請於 3 天內完成匯款，並到「<a href="payment.html" style="color:#E8845A;font-weight:700;">匯款回報</a>」填寫帳號末五碼，我們核對後即安排出貨。
+            銀行轉帳。送出訂單後頁面會顯示<strong>彰化銀行（009）帳號與應付金額</strong>，請於 3 天內完成匯款，並到「<a href="payment.html" style="color:#B4532A;font-weight:700;">匯款回報</a>」填寫帳號末五碼，我們核對後即安排出貨。
           </div>
         </details>
         <details style="border: 1px solid #F5DDD0; border-radius: 12px; overflow: hidden; background: #FFF8F4;">
@@ -362,18 +371,18 @@
         <details style="border: 1px solid #F5DDD0; border-radius: 12px; overflow: hidden; background: #FFF8F4;">
           <summary style="padding: 16px 20px; font-weight: 700; cursor: pointer; user-select: none;">🧡 收到後怎麼保存？</summary>
           <div style="padding: 16px 20px; font-size: 0.92rem; color: #6B4E3D; line-height: 1.9; border-top: 1px solid #F5DDD0; background: white;">
-            收到請<strong>第一時間開箱檢查</strong>。富有甜柿<strong>不用脫澀、收到就能吃</strong>：喜歡清脆口感就用塑膠袋包好冷藏，喜歡軟一點的放室溫幾天。更多秘訣見「<a href="info.html" style="color:#E8845A;font-weight:700;">水果知識</a>」。
+            收到請<strong>第一時間開箱檢查</strong>。富有甜柿<strong>不用脫澀、收到就能吃</strong>：喜歡清脆口感就用塑膠袋包好冷藏，喜歡軟一點的放室溫幾天。更多秘訣見「<a href="info.html" style="color:#B4532A;font-weight:700;">水果知識</a>」。
           </div>
         </details>
         <details style="border: 1px solid #F5DDD0; border-radius: 12px; overflow: hidden; background: #FFF8F4;">
           <summary style="padding: 16px 20px; font-weight: 700; cursor: pointer; user-select: none;">🤝 有問題怎麼辦？（售後）</summary>
           <div style="padding: 16px 20px; font-size: 0.92rem; color: #6B4E3D; line-height: 1.9; border-top: 1px solid #F5DDD0; background: white;">
-            水果為生鮮食品，依法不適用七日猶豫期；如有<strong>碰傷、腐壞或與訂購內容不符</strong>，請於<strong>到貨 24 小時內</strong>拍照透過 <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#06903E;font-weight:700;">LINE（@084pklgw）</a>聯繫，確認後補寄或退款。詳見「<a href="policy.html#returns" style="color:#E8845A;font-weight:700;">退換貨與售後政策</a>」。
+            水果為生鮮食品，依法不適用七日猶豫期；如有<strong>碰傷、腐壞或與訂購內容不符</strong>，請於<strong>到貨 24 小時內</strong>拍照透過 <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#047A36;font-weight:700;">LINE（@084pklgw）</a>聯繫，確認後補寄或退款。詳見「<a href="policy.html#returns" style="color:#B4532A;font-weight:700;">退換貨與售後政策</a>」。
           </div>
         </details>
       </div>
       <div style="text-align:center; margin-top: 24px;">
-        <a href="contact.html" style="color:#A08070; font-size:0.9rem;">更多問題 → 聯絡我們</a>
+        <a href="contact.html" style="color:#7E6252; font-size:0.9rem;">更多問題 → 聯絡我們</a>
       </div>
     </div>
   </section>
@@ -393,7 +402,7 @@
           </div>
         </div>
         <div class="footer-links">
-          <h4>快速連結</h4>
+          <h2 class="footer-heading">快速連結</h2>
           <ul>
             <li><a href="index.html">首頁</a></li>
             <li><a href="products.html">當季選購</a></li>
@@ -403,7 +412,7 @@
           </ul>
         </div>
         <div class="footer-links">
-          <h4>服務說明</h4>
+          <h2 class="footer-heading">服務說明</h2>
           <ul>
             <li><a href="policy.html#delivery">配送說明</a></li>
             <li><a href="policy.html#returns">退換貨與售後</a></li>
@@ -412,7 +421,7 @@
           </ul>
         </div>
         <div class="footer-contact">
-          <h4>聯絡我們</h4>
+          <h2 class="footer-heading">聯絡我們</h2>
           <p>💬 LINE 官方帳號：<a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@084pklgw</a></p>
           <p>📍 台北市中山區農安街4號</p>
           <p>🏔️ 產地：台中梨山（海拔2000公尺）</p>
@@ -425,9 +434,9 @@
   </footer>
 
   <script src="src/js/data.js?v=11"></script>
-  <script src="src/js/cart.js?v=11"></script>
+  <script src="src/js/cart.js?v=12"></script>
   <script src="src/js/order-sync.js?v=5"></script>
-  <script src="src/js/main.js?v=10"></script>
+  <script src="src/js/main.js?v=11"></script>
   <!-- 手機底部固定雙按鈕 -->
   <div class="mobile-cta-bar">
     <a href="#quick-order" class="mcb-order">🧡 立即訂購</a>
