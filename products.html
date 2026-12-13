@@ -6,7 +6,7 @@
   <title>選購甜柿 - 果然甜｜2026 梨山富有甜柿・現貨</title>
   <meta name="description" content="2026 梨山富有甜柿現貨供應：7A～11A 五種規格依大小分級，12粒裝 700 元起。同一地址 3 的倍數免運，多出的盒數每盒運費 100 元。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=22">
+  <link rel="stylesheet" href="src/css/style.css?v=23">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -145,7 +145,7 @@
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html" class="nav-link">首頁</a></li>
         <li><a href="products.html" class="nav-link active">當季選購</a></li>
-        <li><a href="index.html#quick-order" class="nav-link nav-cta">🧡 訂購甜柿</a></li>
+        <li><a href="index.html#quick-order" class="nav-link nav-cta"><img class="ico" src="src/img/persimmon-icon.svg" alt="" width="20" height="20">訂購甜柿</a></li>
         <li><a href="info.html" class="nav-link">水果知識</a></li>
         <li><a href="about.html" class="nav-link">關於我們</a></li>
         <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
@@ -166,7 +166,7 @@
   <section class="page-hero">
     <div class="container page-hero-content">
       <span class="section-badge" style="background:rgba(255,255,255,0.25);color:white;">2026 現貨供應</span>
-      <h1>🧡 2026 梨山富有甜柿</h1>
+      <h1><img class="ico-hero" src="src/img/persimmon-sparkle.svg" alt="" width="56" height="56">2026 梨山富有甜柿</h1>
       <p>不用脫澀、削皮就能吃的清脆甜柿<br>五種規格現貨供應，依訂單順序陸續出貨</p>
     </div>
     <div class="page-wave">
@@ -179,13 +179,13 @@
   <!-- Products -->
   <section class="popular" style="padding-top: 40px;">
     <div class="container">
-      <div class="shipping-notice" style="margin-bottom: 32px;">
-        <div class="notice-title">🚚 運費與出貨</div>
-        🍬 1盒：運費 100 元　｜　🍬 2盒：運費 200 元　｜　🍬 同一地址 3、6、9、12 盒：<strong>免運費</strong>（多出的盒數每盒 100 元）<br>
-        ⚖️ 依單顆大小分級，數字越大、果實越大：7A 每顆約 6～7 兩，11A 每顆 10 兩以上（數量限定）<br>
-        📦 <strong>現貨供應</strong>：依訂單順序陸續出貨，出貨當天提供黑貓宅配單號。<br>
-        ※ 1台斤 = 16兩 = 600公克；重量可能有些微誤差。
+      <div class="ship-tiers" role="group" aria-label="運費">
+        <div class="ship-tier"><span class="st-qty">1 盒</span><span class="st-fee">運費 100 元</span></div>
+        <div class="ship-tier"><span class="st-qty">2 盒</span><span class="st-fee">運費 200 元</span></div>
+        <div class="ship-tier st-free"><span class="st-qty">3・6・9・12 盒</span><span class="st-fee">免運費</span></div>
       </div>
+      <p class="ship-foot">同一配送地址 3 的倍數免運，多出的盒數每盒 100 元　｜　現貨供應，依訂單順序陸續出貨，出貨當天提供黑貓宅配單號</p>
+      <p class="ship-foot ship-foot-sub">依單顆大小分級，數字越大、果實越大：7A 每顆約 6～7 兩，11A 每顆 10 兩以上（數量限定）。1台斤 = 16兩 = 600公克，重量可能有些微誤差。</p>
       <h2 class="sr-only">當季全部規格</h2>
       <div class="products-grid" id="allProducts"></div>
       <div class="season-teaser">
@@ -241,8 +241,8 @@
     </div>
   </footer>
 
-  <script src="src/js/data.js?v=11"></script>
-  <script src="src/js/cart.js?v=12"></script>
+  <script src="src/js/data.js?v=12"></script>
+  <script src="src/js/cart.js?v=13"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Hamburger
@@ -267,7 +267,7 @@
   </script>
   <!-- 手機底部固定雙按鈕 -->
   <div class="mobile-cta-bar">
-    <a href="index.html#quick-order" class="mcb-order">🧡 立即訂購</a>
+    <a href="index.html#quick-order" class="mcb-order">立即訂購</a>
     <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" class="mcb-line">💬 LINE 詢問</a>
   </div>
 

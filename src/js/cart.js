@@ -168,7 +168,7 @@ function createProductCard(fruit, showAddToCart = true) {
           <span>📍 ${fruit.origin}</span>
           <span>🏔️ 高山產地</span>
         </div>
-        <p class="product-desc">${fruit.description.substring(0, 50)}...</p>
+        <p class="product-desc">${fruit.description}</p>
         <div class="product-footer">
           <div class="product-price">
             ${fruit.price != null ? `

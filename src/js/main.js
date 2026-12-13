@@ -30,7 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
     qoGrid.classList.add('qo-count-' + fruitsData.length);
     const soldOut = typeof SOLD_OUT !== 'undefined' && SOLD_OUT;
     qoGrid.innerHTML = fruitsData.map(f => {
-      const weight = f.unit.replace(/^盒（/, '').replace(/）$/, '');
+      // 卡片標題已有粒數，這行只放等級與單顆重量
+      const weight = f.size || f.unit.replace(/^盒（/, '').replace(/）$/, '');
       let action;
       if (soldOut || !f.inStock) {
         action = '<div class="qo-sold">🙏 本季完售</div>';
@@ -240,7 +241,7 @@ function showHomeOrderSuccess(order) {
           <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:#05873B;color:white;border-radius:8px;font-weight:700;text-decoration:none;">💬 開啟 LINE 貼上</a>
         </div>
       </div>
-      <a href="payment.html?order=${order.orderNo}" style="display:block;padding:13px;background:linear-gradient(135deg,#E8845A,#C96A42);color:white;border-radius:50px;font-weight:800;text-decoration:none;margin-bottom:10px;">🏦 匯款完成後，回報末五碼 →</a>
+      <a href="payment.html?order=${order.orderNo}" style="display:block;padding:13px;background:linear-gradient(135deg,#E07848,#BE562A);color:white;border-radius:50px;font-weight:800;text-decoration:none;margin-bottom:10px;">🏦 匯款完成後，回報末五碼 →</a>
       <p style="font-size:0.78rem;color:#7E6252;">收到商品請第一時間開箱檢查；品質問題請於 24 小時內拍照 LINE 我們處理</p>
     </div>`;
   section.scrollIntoView({ behavior: 'smooth' });
