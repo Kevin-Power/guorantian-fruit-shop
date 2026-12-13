@@ -36,6 +36,13 @@ const Cart = {
       });
     }
     this.save();
+    // 右上角購物車數字跳一下，提示已加入
+    const cartBtn = document.getElementById('cartBtn');
+    if (cartBtn) {
+      cartBtn.classList.remove('bump');
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add('bump');
+    }
     this.showToast(`${fruit.emoji} ${fruit.name} 已加入購物車！`);
     return true;
   },
@@ -145,6 +152,22 @@ function photoPicture(src, alt, cls, sizes) {
           <source type="image/webp" srcset="${base}-480.webp 480w, ${base}.webp 900w" sizes="${sizes}">
           <img class="${cls}" src="${src}" srcset="${base}-480.jpg 480w, ${src} 900w" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async">
         </picture>`;
+}
+
+// 行內水果小圖示（HTML 用）；當季沒有圖示時退回 emoji
+function fruitIcon() {
+  if (typeof SEASON === 'undefined') return '';
+  return SEASON.icon
+    ? `<img class="ico" src="${SEASON.icon}" alt="" width="20" height="20">`
+    : SEASON.emoji + ' ';
+}
+
+// 購物車列用的商品縮圖：有實拍用實拍，否則用貼圖，再不然用 emoji
+function cartThumb(itemId) {
+  const f = fruitsData.find(x => x.id === itemId);
+  if (f && f.photo) return photoPicture(f.photo, '', 'cart-item-thumb', '76px');
+  if (f && f.img) return `<div class="cart-item-emoji"><img src="${f.img}" alt="" width="56" height="56"></div>`;
+  return `<div class="cart-item-emoji">${f ? f.emoji : '🛒'}</div>`;
 }
 
 // 產品卡片生成器

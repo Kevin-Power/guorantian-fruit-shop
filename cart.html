@@ -6,7 +6,7 @@
   <title>購物車 - 果然甜</title>
   <meta name="description" content="果然甜購物車 — 確認您選購的梨山當季水果，產地直送到府。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=23">
+  <link rel="stylesheet" href="src/css/style.css?v=24">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -92,14 +92,16 @@
             <span class="price" id="totalAmount">NT$ 0</span>
           </div>
           <div id="freeShippingHint" style="font-size:0.82rem;color:#6B5A50;text-align:center;margin-top:8px;padding:8px;background:#f5f5f5;border-radius:8px;"></div>
-          <div style="margin-top:12px;padding:12px;background:#FFF8F4;border-radius:8px;font-size:0.8rem;color:#6B4E3D;line-height:1.8;">
-            <strong>🚚 運費與出貨</strong><br>
-            🍬 1盒：運費 100 元｜2盒：運費 200 元<br>
-            🍬 同一地址 3、6、9、12 盒：免運費（多出的盒數每盒 100 元）<br>
-            📦 現貨供應，依訂單順序陸續出貨
+          <div class="mini-ship">
+            <strong>運費與出貨</strong>
+            <ul>
+              <li>1 盒運費 100 元，2 盒 200 元</li>
+              <li>同一地址 3、6、9、12 盒免運（多出的盒數每盒 100 元）</li>
+              <li>現貨供應，依訂單順序陸續出貨</li>
+            </ul>
           </div>
           <button class="checkout-btn" onclick="showCheckoutForm()">
-            🎉 前往結帳
+            前往結帳 →
           </button>
           <a href="products.html" style="display:block;text-align:center;margin-top:12px;font-size:0.9rem;color:#6B5A50;">
             ← 繼續選購
@@ -162,8 +164,8 @@
     </div>
   </footer>
 
-  <script src="src/js/data.js?v=12"></script>
-  <script src="src/js/cart.js?v=13"></script>
+  <script src="src/js/data.js?v=13"></script>
+  <script src="src/js/cart.js?v=14"></script>
   <script src="src/js/order-sync.js?v=5"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -199,18 +201,18 @@
 
       cartItemsList.innerHTML = Cart.items.map(item => `
         <div class="cart-item" id="cartItem-${item.id}">
-          <div class="cart-item-emoji">${item.emoji}</div>
+          ${cartThumb(item.id)}
           <div class="cart-item-info">
             <div class="cart-item-name">${item.name}</div>
-            <div class="cart-item-unit">${item.unit}</div>
+            <div class="cart-item-unit">${item.unit.replace(/^盒（/, '').replace(/）$/, '')}</div>
             <div class="qty-control">
-              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)" aria-label="減少一盒">−</button>
               <span class="qty-num">${item.quantity}</span>
-              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)" aria-label="增加一盒">+</button>
             </div>
           </div>
           <div class="cart-item-price">NT$ ${(item.price * item.quantity).toLocaleString()}</div>
-          <button class="cart-item-remove" onclick="removeItem(${item.id})" title="移除">✕</button>
+          <button class="cart-item-remove" onclick="removeItem(${item.id})" title="移除" aria-label="移除 ${item.name}">✕</button>
         </div>
       `).join('');
 
@@ -233,11 +235,11 @@
       if (isFreeShipping) {
         hint.textContent = shippingHint(boxes);
         hint.style.background = '#EDF5EE';
-        hint.style.color = '#7BAE84';
+        hint.style.color = '#2F6B32';
       } else {
         hint.textContent = shippingHint(boxes);
         hint.style.background = '#FFF8F4';
-        hint.style.color = '#E8845A';
+        hint.style.color = '#B4532A';
       }
     }
 
@@ -321,7 +323,7 @@
                 <div class="form-group" style="margin-bottom:20px;">
                   <label for="coGuard" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件處是否有警衛室／管理室可代收？ *</label>
                   <select id="coGuard" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;font-family:inherit;background:white;color:#3D2B1F;">
-                    <option value="" disabled selected>請選擇（冷藏配送，這能幫我們順利送達）</option>
+                    <option value="" disabled selected>請選擇（方便物流順利送達）</option>
                     <option value="有警衛室可代收">🏢 有警衛室／管理室，可代收</option>
                     <option value="無警衛室">🏠 無警衛室，請直接送到府上</option>
                     <option value="不確定">🤔 不確定</option>
@@ -331,7 +333,7 @@
                   <label for="coNote" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">備註（選填）</label>
                   <textarea id="coNote" placeholder="如有特殊需求請在此說明（如送禮需求等；宅配旺季恕無法指定到貨日期）" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;min-height:80px;resize:vertical;font-family:inherit;"></textarea>
                 </div>
-                <button type="submit" class="checkout-btn" style="width:100%;margin-top:8px;padding:16px;background:linear-gradient(135deg,#E07848,#BE562A);color:white;border:none;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;">
+                <button type="submit" class="checkout-btn" style="width:100%;margin-top:8px;padding:16px;background:linear-gradient(135deg,#E07848,#BE562A);color:white;border:none;border-radius:50px;font-size:1.1rem;font-weight:800;cursor:pointer;">
                   確認送出訂單
                 </button>
               </form>
@@ -340,7 +342,7 @@
               <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid #F5DDD0;">訂單摘要</h3>
               ${Cart.items.map(item => `
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:0.9rem;">
-                  <span>${item.emoji} ${item.name} x${item.quantity}</span>
+                  <span>${fruitIcon()}${item.name} × ${item.quantity}盒</span>
                   <span style="font-weight:700;">NT$ ${(item.price * item.quantity).toLocaleString()}</span>
                 </div>
               `).join('')}
@@ -485,7 +487,7 @@
                     <span style="font-weight:700;letter-spacing:1.5px;">50679502654300</span>
                   </div>
                 </div>
-                <button onclick="copyAccount(this)" style="margin-top:12px;width:100%;padding:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:8px;color:#FFDAB9;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製帳號</button>
+                <button onclick="copyAccount(this)" style="margin-top:12px;width:100%;padding:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:50px;color:#FFDAB9;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製帳號</button>
                 <div style="margin-top:12px;padding:10px;background:rgba(255,255,255,0.15);border-radius:8px;font-size:0.9rem;color:#FFDAB9;line-height:1.6;font-weight:700;">
                   本次應付金額：NT$ ${order.total.toLocaleString()}
                 </div>
@@ -504,8 +506,8 @@
                   點「複製訂單內容」，再加入果然甜 LINE 官方帳號，把訂單內容貼給我們，小編會第一時間為您安排。
                 </p>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <button onclick="copyOrderText(this)" style="padding:10px 18px;background:white;color:#047A36;border:2px solid #06C755;border-radius:8px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
-                  <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#05873B;color:white;border-radius:8px;font-size:0.9rem;font-weight:700;text-decoration:none;">💬 開啟 LINE 傳送訂單</a>
+                  <button onclick="copyOrderText(this)" style="padding:10px 18px;background:white;color:#047A36;border:2px solid #05873B;border-radius:50px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
+                  <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#05873B;color:white;border-radius:50px;font-size:0.9rem;font-weight:700;text-decoration:none;">💬 開啟 LINE 傳送訂單</a>
                 </div>
               </div>
 
