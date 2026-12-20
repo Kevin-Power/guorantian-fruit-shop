@@ -264,4 +264,32 @@ try { localStorage.setItem('cartItems', JSON.stringify(Cart.items)); } catch (e)
 // 初始化購物車數量
 document.addEventListener('DOMContentLoaded', () => {
   Cart.updateCount();
+
+  // 手機全螢幕選單：底部補上 LINE 與一句品牌標語（桌機不顯示）
+  const menu = document.getElementById('navMenu');
+  if (menu && !menu.querySelector('.nav-extra')) {
+    const li = document.createElement('li');
+    li.className = 'nav-extra';
+    li.innerHTML = '<a class="nav-line" href="https://lin.ee/5bs67zb" target="_blank" rel="noopener">💬 LINE 詢問・訂購</a>'
+      + '<span class="nav-tagline">因為用心，所以果然甜</span>';
+    menu.appendChild(li);
+  }
+
+  // 選單開啟時鎖住背景捲動；點選單內連結或按 Esc 會關閉選單
+  // （同頁錨點連結不會重新載入頁面，不關的話選單會一直蓋著）
+  const hamburger = document.getElementById('hamburger');
+  if (menu && hamburger) {
+    const sync = () => document.body.classList.toggle('menu-open', menu.classList.contains('open'));
+    const closeMenu = () => {
+      menu.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      sync();
+    };
+    hamburger.addEventListener('click', () => setTimeout(sync, 0));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
+    });
+  }
 });

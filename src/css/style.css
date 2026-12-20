@@ -2609,6 +2609,138 @@ picture.cart-item-thumb, .cart-item-thumb { flex-shrink: 0; display: block; }
   .qo-add { font-size: 0.82rem; padding: 10px 4px; }
 }
 
+/* ============================================================
+   介面優化（手機優先，2026-12 第三輪）
+   ============================================================ */
+
+/* ---- 首頁主視覺：手機一進站就看得到實拍 ---- */
+.hero-photos { display: none; }
+@media (max-width: 768px) {
+  .hero-sub-more { display: none; }
+  .hero-subtitle { margin-bottom: 20px; }
+  .hero-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    position: relative;
+    margin: 0 0 24px;
+  }
+  .hero-photos picture {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid #fff;
+    background: #F6D2B8;
+    box-shadow: 0 8px 18px rgba(150, 70, 30, 0.22);
+  }
+  .hero-photos picture:nth-of-type(1) { transform: rotate(-2.5deg); }
+  .hero-photos picture:nth-of-type(2) { transform: rotate(1.5deg) translateY(4px); }
+  .hero-photos picture:nth-of-type(3) { transform: rotate(-1deg); }
+  .hero-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-photos-tag {
+    position: absolute;
+    top: -10px;
+    left: -4px;
+    background: #fff;
+    color: var(--primary-text);
+    font-weight: 800;
+    font-size: 0.72rem;
+    padding: 3px 11px;
+    border-radius: 50px;
+    box-shadow: 0 2px 8px rgba(150, 70, 30, 0.22);
+    transform: rotate(-6deg);
+  }
+}
+
+/* ---- 展開項目的「＋」固定靠右置中，題目換行也不會掉下去 ---- */
+details > summary:not(.announce-toggle) { display: flex; align-items: center; gap: 12px; }
+details > summary:not(.announce-toggle)::after { float: none; margin-left: auto; flex-shrink: 0; }
+
+/* ---- 內頁底部的訂購引導 ---- */
+.page-cta { padding: 72px 0; text-align: center; background: var(--bg-light); }
+.page-cta img { width: 72px; height: 72px; margin: 0 auto 12px; display: block; }
+.page-cta h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; margin-bottom: 10px; }
+.page-cta p { color: var(--text-mid); margin-bottom: 26px; }
+.page-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ---- 選購頁：分級說明移到商品下方當備註 ---- */
+#allProducts { margin-top: 28px; }
+.grade-note {
+  max-width: 720px;
+  margin: 28px auto 0;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--text-light);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ---- 手機選單：補上品牌、購物車與 LINE，開啟時鎖住背景 ---- */
+.nav-extra { display: none; }
+body.menu-open { overflow: hidden; }
+@media (max-width: 768px) {
+  .nav-logo, .nav-actions { position: relative; z-index: 1001; }
+  .nav-menu.open .nav-extra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: min(260px, 72vw);
+    margin-top: 14px;
+    padding-top: 26px;
+    border-top: 1px dashed #EBCFC0;
+  }
+  .nav-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 50px;
+    background: #05873B;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 6px 16px rgba(5, 135, 59, 0.22);
+  }
+  .nav-tagline { font-size: 0.85rem; color: var(--text-light); letter-spacing: 0.08em; }
+}
+
+/* ---- 匯款回報：單欄時表單排在注意事項前面 ---- */
+@media (max-width: 1024px) {
+  .pay-layout { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  .pay-side { display: contents; }
+  .pay-side > .contact-info-card { margin-bottom: 0 !important; }
+  .pay-notes { order: 3; }
+}
+
+/* ---- 手機：內頁標題區收短、區塊間距收緊、卡片內距不浪費 ---- */
+@media (max-width: 640px) {
+  .page-hero { padding: 104px 0 56px; }
+  .page-hero h1 { font-size: 1.8rem; margin-bottom: 8px; }
+  .page-hero p { font-size: 0.98rem; }
+  .page-hero .section-badge { margin-bottom: 10px; }
+
+  .features, .testimonials { padding: 52px 0; }
+  .popular { padding-top: 24px !important; padding-bottom: 44px; }
+  .about-section, .team-section, .contact-section, .season-section { padding: 48px 0; }
+  .page-cta { padding: 52px 0; }
+  .section-header { margin-bottom: 28px; }
+
+  .contact-info-card, .contact-form-card { padding: 26px 20px; }
+
+  /* 商品卡：產地資訊已在標籤裡，手機不重複顯示 */
+  .product-card .product-meta { display: none; }
+  .product-info { padding: 16px 18px 18px; }
+
+  /* 關於我們：數字改 2×2，不再一個一屏 */
+  .about-stats-sec { padding: 48px 0 !important; }
+  .about-stats { grid-template-columns: 1fr 1fr !important; gap: 30px 12px !important; }
+  .about-stats > div > div:first-child { font-size: 2.1rem !important; margin-bottom: 4px !important; line-height: 1.2; }
+  .about-stats > div > div:last-child { font-size: 0.86rem; }
+}
+
 /* ---- 尊重「減少動態效果」設定 ---- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

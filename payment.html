@@ -6,7 +6,7 @@
   <title>匯款回報 - 果然甜</title>
   <meta name="description" content="果然甜匯款回報頁面 — 完成匯款後請在此填寫匯款資訊，方便我們快速核對出貨。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=24">
+  <link rel="stylesheet" href="src/css/style.css?v=25">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -64,10 +64,10 @@
 
   <section class="contact-section">
     <div class="container">
-      <div class="contact-layout">
+      <div class="contact-layout pay-layout">
 
         <!-- 匯款資訊 -->
-        <div>
+        <div class="pay-side">
           <div class="contact-info-card" style="margin-bottom: 24px;">
             <h2>匯款帳號資訊</h2>
             <p>請將訂單金額匯入以下帳戶</p>
@@ -88,11 +88,11 @@
           </div>
 
           <!-- 注意事項 -->
-          <div class="contact-info-card">
+          <div class="contact-info-card pay-notes">
             <h2 style="margin-bottom: 12px;">注意事項</h2>
             <div style="font-size:0.9rem;color:#6B4E3D;line-height:1.8;">
               <p style="margin-bottom:12px;">1. 請於下單後 <strong>3 天內</strong> 完成匯款，逾期訂單將自動取消。</p>
-              <p style="margin-bottom:12px;">2. 匯款後請填寫右方回報表單，提供帳號末五碼方便我們快速核對。</p>
+              <p style="margin-bottom:12px;">2. 匯款後請填寫本頁的回報表單，提供帳號末五碼方便我們快速核對。</p>
               <p style="margin-bottom:12px;">3. 匯款回報後，我們將於 <strong>1 個工作天內</strong>完成款項核對。訂單確認後，依訂單順序安排出貨；<strong>出貨當天會提供黑貓宅配單號</strong>，實際到貨時間以物流配送進度為準。</p>
               <p>4. 如有任何問題，歡迎加入 <a href="https://lin.ee/5bs67zb" target="_blank" rel="noopener" style="color:#047A36;font-weight:700;">LINE 官方帳號 @084pklgw</a> 聯繫我們。</p>
             </div>
@@ -202,7 +202,7 @@
   </footer>
 
   <script src="src/js/data.js?v=13"></script>
-  <script src="src/js/cart.js?v=14"></script>
+  <script src="src/js/cart.js?v=15"></script>
   <script src="src/js/order-sync.js?v=5"></script>
   <script>
     const BANK_ACCOUNT = '50679502654300';

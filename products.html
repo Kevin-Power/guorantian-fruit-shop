@@ -6,7 +6,7 @@
   <title>選購甜柿 - 果然甜｜2026 梨山富有甜柿・現貨</title>
   <meta name="description" content="2026 梨山富有甜柿現貨供應：7A～11A 五種規格依大小分級，12粒裝 700 元起。同一地址 3 的倍數免運，多出的盒數每盒運費 100 元。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=24">
+  <link rel="stylesheet" href="src/css/style.css?v=25">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -133,6 +133,9 @@
   ]
 }
   </script>
+  <!-- 商品資料與卡片產生器放在 head：商品格要在第一次排版前就畫好（避免版面跳動） -->
+  <script src="src/js/data.js?v=13"></script>
+  <script src="src/js/cart.js?v=15"></script>
 </head>
 <body class="with-mcb">
 
@@ -185,9 +188,17 @@
         <div class="ship-tier st-free"><span class="st-qty">3・6・9・12 盒</span><span class="st-fee">免運費</span></div>
       </div>
       <p class="ship-foot">同一配送地址 3 的倍數免運，多出的盒數每盒 100 元　｜　現貨供應，依訂單順序陸續出貨，出貨當天提供黑貓宅配單號</p>
-      <p class="ship-foot ship-foot-sub">依單顆大小分級，數字越大、果實越大：7A 每顆約 6～7 兩，11A 每顆 10 兩以上（數量限定）。1台斤 = 16兩 = 600公克，重量可能有些微誤差。</p>
       <h2 class="sr-only">當季全部規格</h2>
       <div class="products-grid" id="allProducts"></div>
+      <script>
+        // 緊接在容器後面直接渲染當季全部規格（資料來自 data.js）
+        (function () {
+          const container = document.getElementById('allProducts');
+          container.innerHTML = fruitsData.map(f => createProductCard(f)).join('');
+          container.classList.add('grid-count-' + fruitsData.length);
+        })();
+      </script>
+      <p class="grade-note">※ 依單顆大小分級，數字越大、果實越大：7A 每顆約 6～7 兩，11A 每顆 10 兩以上（數量限定）。1台斤 = 16兩 = 600公克，重量可能有些微誤差。</p>
       <div class="season-teaser">
         <span class="season-teaser-emoji">🍑</span>
         <div>
@@ -241,8 +252,6 @@
     </div>
   </footer>
 
-  <script src="src/js/data.js?v=13"></script>
-  <script src="src/js/cart.js?v=14"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Hamburger
@@ -256,10 +265,6 @@
         });
       }
 
-      // 渲染當季全部規格（資料來自 data.js）
-      const container = document.getElementById('allProducts');
-      container.innerHTML = fruitsData.map(f => createProductCard(f)).join('');
-      container.classList.add('grid-count-' + fruitsData.length);
       setTimeout(() => {
         document.querySelectorAll('.product-card').forEach(el => el.classList.add('animate-in'));
       }, 50);
