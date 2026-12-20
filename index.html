@@ -10,7 +10,7 @@
   <meta property="og:description" content="梨山富有甜柿，不用脫澀、削皮就能吃。7A～11A 五種規格，現貨產地直送。">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=24">
+  <link rel="stylesheet" href="src/css/style.css?v=25">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -79,7 +79,14 @@
         冬天的梨山<br>
         <span class="highlight">甜柿脆甜上市</span>
       </h1>
-      <p class="hero-subtitle">梨山高海拔、日夜溫差大，養出果肉清脆、甜度高的富有甜柿——不用脫澀，削皮就能吃。嚴選梨山在地果園，依大小分級裝盒、產地直送到府。<br>現貨供應中，下單後依訂單順序陸續出貨。</p>
+      <p class="hero-subtitle">梨山高海拔、日夜溫差大，養出果肉清脆、甜度高的富有甜柿——不用脫澀，削皮就能吃。<span class="hero-sub-more">嚴選梨山在地果園，依大小分級裝盒、產地直送到府。<br>現貨供應中，下單後依訂單順序陸續出貨。</span></p>
+      <!-- 手機版主視覺：一進站就看得到實拍 -->
+      <a class="hero-photos" href="#real-photos">
+        <picture><source type="image/webp" srcset="src/img/photo-persimmon-hand-480.webp"><img src="src/img/photo-persimmon-hand-480.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="src/img/photo-persimmon-10box-480.webp"><img src="src/img/photo-persimmon-10box-480.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="src/img/photo-persimmon-8box-480.webp"><img src="src/img/photo-persimmon-8box-480.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"></picture>
+        <span class="hero-photos-tag">實拍</span><span class="sr-only">照片，點一下看更多</span>
+      </a>
       <div class="hero-btns">
         <a href="#quick-order" class="btn btn-primary">立即訂購</a>
         <a href="#persimmon-announce" class="btn btn-outline">查看上市公告</a>
@@ -297,7 +304,7 @@
   </section>
 
   <!-- 真實開箱 -->
-  <section class="testimonials">
+  <section class="testimonials" id="real-photos">
     <div class="container">
       <div class="section-header">
         <span class="section-badge">實拍</span>
@@ -427,7 +434,7 @@
   </footer>
 
   <script src="src/js/data.js?v=13"></script>
-  <script src="src/js/cart.js?v=14"></script>
+  <script src="src/js/cart.js?v=15"></script>
   <script src="src/js/order-sync.js?v=5"></script>
   <script src="src/js/main.js?v=13"></script>
   <!-- 手機底部固定雙按鈕 -->
