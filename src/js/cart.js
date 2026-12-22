@@ -1,11 +1,27 @@
+// 讀寫瀏覽器儲存：無痕模式、空間滿了或資料壞掉時，不讓下單流程跟著中斷
+const Store = {
+  get(key, fallback) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value == null ? fallback : value;
+    } catch (e) { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+};
+
+// 客人輸入的文字放進 HTML 前先轉義
+function escapeHtml(text) {
+  return String(text == null ? '' : text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 // 購物車管理
 const Cart = {
   // 只保留本季可購買的商品，並以最新資料更新名稱與價格
   //（避免顧客瀏覽器裡殘留上一季的購物車被拿去結帳）
   items: (() => {
-    let saved = [];
-    try { saved = JSON.parse(localStorage.getItem('cartItems') || '[]'); } catch (e) { saved = []; }
-    return saved.map(i => {
+    return Store.get('cartItems', []).map(i => {
       const f = fruitsData.find(x => x.id === i.id);
       return f && isBuyable(f)
         ? { id: f.id, name: f.name, emoji: f.emoji, price: f.price, unit: f.unit, quantity: i.quantity }
@@ -14,7 +30,7 @@ const Cart = {
   })(),
 
   save() {
-    localStorage.setItem('cartItems', JSON.stringify(this.items));
+    Store.set('cartItems', this.items);
     this.updateCount();
   },
 
@@ -225,20 +241,49 @@ function handleAddToCart(fruitId) {
   }
 }
 
-// 底部快速結帳列（購物車頁自帶摘要，用 body[data-no-cartbar] 關閉）
+// 這支手機上最近一筆還沒匯款的訂單（下單 4 天內；逾期未匯款的訂單會取消，就不再提醒）
+function latestPendingOrder() {
+  const since = Date.now() - 4 * 24 * 60 * 60 * 1000;
+  return Store.get('grt_orders', [])
+    .filter(o => o && o.paymentStatus === 'pending' && new Date(o.date).getTime() > since)
+    .pop() || null;
+}
+
+// 購物車空的時候，底部改提醒：訂單沒傳到店家，或有訂單等匯款
+function orderNoticeHtml() {
+  if (document.body.dataset.orderResult || document.getElementById('paymentForm')) return '';
+  const stuck = typeof ORDER_SYNC !== 'undefined' ? ORDER_SYNC.undelivered().pop() : null;
+  if (stuck) {
+    return `
+      <div class="cart-bar-info"><strong>訂單還沒傳到店家</strong><span class="cart-bar-note">${stuck.payload.orderNo}・網路恢復後會自動補送</span></div>
+      <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" class="cart-bar-btn">LINE 告訴我們</a>`;
+  }
+  const order = latestPendingOrder();
+  if (!order || Store.get('grt_notice_closed', '') === order.orderNo) return '';
+  return `
+      <div class="cart-bar-info"><strong>待匯款 NT$ ${order.total.toLocaleString()}</strong><span class="cart-bar-note">訂單 ${order.orderNo}</span></div>
+      <a href="payment.html?order=${order.orderNo}" class="cart-bar-btn">匯款帳號・回報 →</a>
+      <button type="button" class="cart-bar-close" onclick="closeOrderNotice('${order.orderNo}')" aria-label="不再提醒這筆訂單">✕</button>`;
+}
+
+function closeOrderNotice(orderNo) {
+  Store.set('grt_notice_closed', orderNo);
+  renderCartBar();
+}
+
+// 底部快速結帳列：購物車頁自帶摘要，用 body[data-no-cartbar] 關閉（仍會提醒待匯款）；
+// 後台用 data-no-cartbar="all" 全部關閉
 function renderCartBar() {
-  if (!document.body || document.body.hasAttribute('data-no-cartbar')) return;
-  let bar = document.getElementById('cartBar');
+  if (!document.body || document.body.dataset.noCartbar === 'all') return;
   const boxes = Cart.getCount();
-  if (boxes === 0) {
+  const hideCart = document.body.hasAttribute('data-no-cartbar');
+  const notice = boxes === 0 ? orderNoticeHtml() : '';
+  let bar = document.getElementById('cartBar');
+  if (boxes === 0 ? !notice : hideCart) {
     if (bar) bar.remove();
     document.body.classList.remove('has-cartbar');
     return;
   }
-  const shipping = calcShipping(boxes);
-  const total = Cart.getTotal() + shipping;
-  const need = boxesToFreeShipping(boxes);
-  const hint = need === 0 ? '🎉 已達免運' : `再 ${need} 盒免運`;
   if (!bar) {
     bar = document.createElement('div');
     bar.id = 'cartBar';
@@ -246,6 +291,14 @@ function renderCartBar() {
     document.body.appendChild(bar);
     document.body.classList.add('has-cartbar');
   }
+  if (notice) {
+    bar.innerHTML = `<div class="cart-bar-inner cart-bar-notice">${notice}</div>`;
+    return;
+  }
+  const shipping = calcShipping(boxes);
+  const total = Cart.getTotal() + shipping;
+  const need = boxesToFreeShipping(boxes);
+  const hint = need === 0 ? '🎉 已達免運' : `再 ${need} 盒免運`;
   bar.innerHTML = `
     <div class="cart-bar-inner">
       <div class="cart-bar-info">
@@ -259,7 +312,7 @@ function renderCartBar() {
 }
 
 // 把清理過的購物車存回瀏覽器
-try { localStorage.setItem('cartItems', JSON.stringify(Cart.items)); } catch (e) {}
+Store.set('cartItems', Cart.items);
 
 // 初始化購物車數量
 document.addEventListener('DOMContentLoaded', () => {

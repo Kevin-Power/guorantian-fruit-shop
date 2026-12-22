@@ -10,7 +10,7 @@
   <meta property="og:description" content="梨山富有甜柿，不用脫澀、削皮就能吃。7A～11A 五種規格，現貨產地直送。">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=25">
+  <link rel="stylesheet" href="src/css/style.css?v=26">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -179,16 +179,16 @@
           <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
             <div>
               <label for="hcName" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件人姓名 *</label>
-              <input type="text" id="hcName" placeholder="請輸入真實姓名" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
+              <input type="text" id="hcName" autocomplete="name" placeholder="請輸入真實姓名" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
             </div>
             <div>
               <label for="hcPhone" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">聯絡電話 *</label>
-              <input type="tel" id="hcPhone" placeholder="0912-345-678" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
+              <input type="tel" id="hcPhone" autocomplete="tel" placeholder="0912-345-678" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
             </div>
           </div>
           <div style="margin-top:14px;">
             <label for="hcAddress" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件地址 *</label>
-            <input type="text" id="hcAddress" placeholder="請輸入完整收件地址" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
+            <input type="text" id="hcAddress" autocomplete="street-address" placeholder="縣市＋路名＋門牌，例如 台北市中山區…" required style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
           </div>
           <div style="margin-top:14px;">
             <label for="hcGuard" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">收件處是否有警衛室可代收？ *</label>
@@ -202,11 +202,11 @@
           <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">
             <div>
               <label for="hcLine" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">LINE ID（選填）</label>
-              <input type="text" id="hcLine" placeholder="方便到貨通知" style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
+              <input type="text" id="hcLine" autocomplete="off" autocapitalize="off" placeholder="方便到貨通知" style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
             </div>
             <div>
               <label for="hcEmail" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px;">Email（選填）</label>
-              <input type="email" id="hcEmail" placeholder="example@email.com" style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
+              <input type="email" id="hcEmail" autocomplete="email" placeholder="example@email.com" style="width:100%;padding:12px 14px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;background:white;">
             </div>
           </div>
           <div style="margin-top:14px;">
@@ -434,9 +434,10 @@
   </footer>
 
   <script src="src/js/data.js?v=13"></script>
-  <script src="src/js/cart.js?v=15"></script>
-  <script src="src/js/order-sync.js?v=5"></script>
-  <script src="src/js/main.js?v=13"></script>
+  <script src="src/js/cart.js?v=16"></script>
+  <script src="src/js/order-sync.js?v=6"></script>
+  <script src="src/js/checkout.js?v=1"></script>
+  <script src="src/js/main.js?v=14"></script>
   <!-- 手機底部固定雙按鈕 -->
   <div class="mobile-cta-bar">
     <a href="#quick-order" class="mcb-order">立即訂購</a>

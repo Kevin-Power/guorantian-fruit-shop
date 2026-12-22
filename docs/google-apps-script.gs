@@ -21,7 +21,7 @@ const LINE_CHANNEL_ACCESS_TOKEN = ''; // Channel access token (long-lived)
 const LINE_ADMIN_USER_ID = '';        // 接收通知的 LINE userId（開發者主控台 Basic settings 的 Your user ID）
 
 // ── 選用：Email 通知 ──
-const NOTIFY_EMAIL = ''; // 例如 'salonpas1008@gmail.com'，留空則不寄信
+const NOTIFY_EMAIL = ''; // 填你的收件信箱，留空則不寄信
 
 // 瀏覽器直接打開 /exec 網址可看到這個訊息，代表部署與存取權設定成功
 function doGet() {
@@ -29,7 +29,10 @@ function doGet() {
 }
 
 function doPost(e) {
+  // 一次只處理一筆，避免兩筆訂單同時進來時互相干擾
+  const lock = LockService.getScriptLock();
   try {
+    lock.waitLock(20000);
     const body = JSON.parse(e.postData.contents);
     if (body.type === 'order') {
       handleOrder(body.data);
@@ -39,10 +42,24 @@ function doPost(e) {
     return jsonOutput({ ok: true });
   } catch (err) {
     return jsonOutput({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
   }
 }
 
+// 顧客輸入的文字若以 = + - @ 開頭，試算表會當成公式執行，前面補一個 ' 當純文字
+function safeText(value) {
+  const text = String(value == null ? '' : value);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
+}
+
 function handleOrder(order) {
+  // 網站在網路不穩時會補送訂單，同一個訂單編號只登記一次
+  if (findOrder(order.orderNo)) {
+    console.log('訂單 ' + order.orderNo + ' 已登記過，略過');
+    return;
+  }
+
   const sheet = getSheet(ORDER_SHEET_NAME, [
     '登記時間', '訂單編號', '訂購人', '電話', 'LINE ID', 'Email', '收件地址', '警衛室代收',
     '訂購明細', '總盒數', '商品小計', '冷鏈運費', '訂單總計', '備註', '狀態'
@@ -55,8 +72,8 @@ function handleOrder(order) {
   const c = order.customer || {};
 
   sheet.appendRow([
-    new Date(), order.orderNo, c.name, "'" + (c.phone || ''), c.lineId || '', c.email || '', c.address || '', c.guard || '',
-    itemsText, boxes, order.subtotal, order.shipping, order.total, c.note || '', '待匯款'
+    new Date(), safeText(order.orderNo), safeText(c.name), "'" + (c.phone || ''), safeText(c.lineId), safeText(c.email), safeText(c.address), safeText(c.guard),
+    safeText(itemsText), boxes, order.subtotal, order.shipping, order.total, safeText(c.note), '待匯款'
   ]);
 
   const msg = [
@@ -97,7 +114,7 @@ function handlePayment(p) {
     '回報時間', '訂單編號', '匯款人', '帳號末五碼', '匯款金額', '應付總金額', '金額核對', '匯款日期', '匯款銀行', '備註'
   ]);
   sheet.appendRow([
-    new Date(), p.orderNo, p.name, "'" + (p.last5 || ''), p.amount, expected, check, p.date, p.bank || '', p.note || ''
+    new Date(), safeText(p.orderNo), safeText(p.name), "'" + (p.last5 || ''), p.amount, expected, check, p.date, safeText(p.bank), safeText(p.note)
   ]);
 
   // 同步把「訂單」工作表的狀態改為已回報，附上末五碼方便對帳
@@ -185,6 +202,7 @@ function jsonOutput(obj) {
 }
 
 // 在 Apps Script 編輯器裡執行這個函式，可測試 Sheet 寫入是否正常
+//（同編號只登記一次，要再測一次請先刪掉試算表裡的 GRT-TEST0001 那列）
 function testAppend() {
   handleOrder({
     orderNo: 'GRT-TEST0001',

@@ -6,7 +6,7 @@
   <title>購物車 - 果然甜</title>
   <meta name="description" content="果然甜購物車 — 確認您選購的梨山當季水果，產地直送到府。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=25">
+  <link rel="stylesheet" href="src/css/style.css?v=26">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -165,8 +165,9 @@
   </footer>
 
   <script src="src/js/data.js?v=13"></script>
-  <script src="src/js/cart.js?v=15"></script>
-  <script src="src/js/order-sync.js?v=5"></script>
+  <script src="src/js/cart.js?v=16"></script>
+  <script src="src/js/order-sync.js?v=6"></script>
+  <script src="src/js/checkout.js?v=1"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const hamburger = document.getElementById('hamburger');
@@ -285,7 +286,7 @@
       if (Cart.items.length === 0) return;
       const subtotal = Cart.getTotal();
       const shipping = calcShipping(Cart.getCount());
-      const total = subtotal + shipping;
+      const total = subtotal + shipping; // 這裡只供顯示，實際金額在送出時重新計算
 
       document.querySelector('.cart-section').innerHTML = `
         <div class="container">
@@ -299,26 +300,26 @@
                 <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
                   <div class="form-group">
                     <label for="coName" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件人姓名 *</label>
-                    <input type="text" id="coName" placeholder="請輸入真實姓名" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
+                    <input type="text" id="coName" autocomplete="name" placeholder="請輸入真實姓名" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                   </div>
                   <div class="form-group">
                     <label for="coPhone" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">聯絡電話 *</label>
-                    <input type="tel" id="coPhone" placeholder="0912-345-678" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
+                    <input type="tel" id="coPhone" autocomplete="tel" placeholder="0912-345-678" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                   </div>
                 </div>
                 <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
                   <div class="form-group" style="margin-bottom:20px;">
                     <label for="coEmail" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">電子郵件（選填）</label>
-                    <input type="email" id="coEmail" placeholder="example@email.com" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
+                    <input type="email" id="coEmail" autocomplete="email" placeholder="example@email.com" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                   </div>
                   <div class="form-group" style="margin-bottom:20px;">
                     <label for="coLineId" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">LINE ID（選填）</label>
-                    <input type="text" id="coLineId" placeholder="方便到貨通知與聯繫" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
+                    <input type="text" id="coLineId" autocomplete="off" autocapitalize="off" placeholder="方便到貨通知與聯繫" style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                   </div>
                 </div>
                 <div class="form-group" style="margin-bottom:20px;">
                   <label for="coAddress" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件地址 *</label>
-                  <input type="text" id="coAddress" placeholder="請輸入完整收件地址" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
+                  <input type="text" id="coAddress" autocomplete="street-address" placeholder="縣市＋路名＋門牌，例如 台北市中山區…" required style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
                 </div>
                 <div class="form-group" style="margin-bottom:20px;">
                   <label for="coGuard" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">收件處是否有警衛室／管理室可代收？ *</label>
@@ -366,165 +367,14 @@
       `;
       document.querySelector('.popular').style.display = 'none';
 
-      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        submitOrder(total, shipping, subtotal);
+      setupOrderForm(document.getElementById('checkoutForm'), {
+        name: 'coName', phone: 'coPhone', email: 'coEmail', lineId: 'coLineId',
+        address: 'coAddress', guard: 'coGuard', note: 'coNote'
+      }, (order, delivered) => {
+        document.querySelector('.cart-section').innerHTML = `<div class="container">${orderResultHtml(order, delivered)}</div>`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
-    }
-
-    function submitOrder(total, shipping, subtotal) {
-      const orderNo = 'GRT-' + Date.now().toString().slice(-8);
-      const order = {
-        orderNo: orderNo,
-        date: new Date().toISOString(),
-        customer: {
-          name: document.getElementById('coName').value,
-          phone: document.getElementById('coPhone').value,
-          email: document.getElementById('coEmail').value,
-          lineId: document.getElementById('coLineId').value.trim(),
-          address: document.getElementById('coAddress').value,
-          guard: document.getElementById('coGuard').value,
-          note: document.getElementById('coNote').value
-        },
-        items: Cart.items.map(i => ({
-          id: i.id, name: i.name, emoji: i.emoji,
-          price: i.price, unit: i.unit, quantity: i.quantity
-        })),
-        subtotal: subtotal,
-        shipping: shipping,
-        total: total,
-        paymentStatus: 'pending', // pending, reported, confirmed
-        paymentInfo: null
-      };
-
-      // Save to localStorage orders list
-      const orders = JSON.parse(localStorage.getItem('grt_orders') || '[]');
-      orders.push(order);
-      localStorage.setItem('grt_orders', JSON.stringify(orders));
-
-      // 訂購單登記到 Google Sheet（背景送出，不影響顧客流程）
-      ORDER_SYNC.send('order', order);
-
-      Cart.clear();
-      showOrderSuccess(order);
-    }
-
-    const BANK_ACCOUNT = '50679502654300';
-
-    function copyAccount(btn) {
-      const done = () => {
-        btn.textContent = '✅ 帳號已複製！';
-        setTimeout(() => { btn.textContent = '📋 複製帳號'; }, 2000);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(BANK_ACCOUNT).then(done);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = BANK_ACCOUNT;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        done();
-      }
-    }
-
-    let lastOrderLineText = '';
-
-    function copyOrderText(btn) {
-      const done = () => {
-        btn.textContent = '✅ 已複製！';
-        setTimeout(() => { btn.textContent = '📋 複製訂單內容'; }, 2000);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lastOrderLineText).then(done);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = lastOrderLineText;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        done();
-      }
-    }
-
-    function showOrderSuccess(order) {
-      const deliveryDate = getDeliveryDate();
-      lastOrderLineText = ORDER_SYNC.buildLineMessage(order);
-      document.querySelector('.cart-section').innerHTML = `
-        <div class="container">
-          <div class="success-section" style="padding: 40px 0; min-height: auto;">
-            <div class="success-card" style="max-width:600px;">
-              <div class="success-icon">🎉</div>
-              <h2>訂單成立成功！</h2>
-              <p style="margin-bottom:20px;">感謝您在果然甜選購！請於 <strong>3 天內</strong> 完成匯款，我們確認後將盡速安排出貨。</p>
-
-              <div style="background:#FFF8F4;border-radius:12px;padding:20px;margin-bottom:20px;text-align:left;">
-                <div style="font-weight:800;font-size:1rem;margin-bottom:12px;color:#B4532A;">📋 訂單資訊</div>
-                <div style="font-size:0.9rem;color:#555;line-height:2;">
-                  訂單編號：<strong>${order.orderNo}</strong><br>
-                  收件人：${order.customer.name}<br>
-                  聯絡電話：${order.customer.phone}<br>
-                  ${order.customer.lineId ? 'LINE ID：' + order.customer.lineId + '<br>' : ''}
-                  收件地址：${order.customer.address}<br>
-                  警衛室代收：${order.customer.guard || '未填寫'}<br>
-                  訂單金額：<strong style="color:#B4532A;font-size:1.1rem;">NT$ ${order.total.toLocaleString()}</strong><br>
-                  出貨安排：匯款回報後 1 個工作天內完成核對，依訂單順序陸續出貨；出貨當天提供黑貓宅配單號<br>
-                  <span style="font-size:0.82rem;color:#6B5A50;">※ 宅配旺季貨量較大，恕無法指定到貨日期、無法保證隔日送達。收到商品後請第一時間開箱檢查，如有問題請儘速與我們聯繫。</span>
-                </div>
-              </div>
-
-              <div style="background:linear-gradient(135deg,#3D2B1F,#6B4E3D);border-radius:12px;padding:24px;margin-bottom:20px;text-align:left;color:white;">
-                <div style="font-weight:800;font-size:1rem;margin-bottom:12px;">🏦 匯款資訊</div>
-                <div style="font-size:0.95rem;line-height:2.2;">
-                  <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:6px;margin-bottom:6px;">
-                    <span style="color:rgba(255,255,255,0.7);">銀行</span>
-                    <span style="font-weight:700;">彰化銀行（代碼 009）</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;">
-                    <span style="color:rgba(255,255,255,0.7);">帳號</span>
-                    <span style="font-weight:700;letter-spacing:1.5px;">50679502654300</span>
-                  </div>
-                </div>
-                <button onclick="copyAccount(this)" style="margin-top:12px;width:100%;padding:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:50px;color:#FFDAB9;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製帳號</button>
-                <div style="margin-top:12px;padding:10px;background:rgba(255,255,255,0.15);border-radius:8px;font-size:0.9rem;color:#FFDAB9;line-height:1.6;font-weight:700;">
-                  本次應付金額：NT$ ${order.total.toLocaleString()}
-                </div>
-              </div>
-
-              <div style="background:#EDF5EE;border-radius:12px;padding:16px;margin-bottom:20px;text-align:left;">
-                <div style="font-weight:700;font-size:0.9rem;color:#3a7a3a;margin-bottom:8px;">✅ 匯款完成後請回報</div>
-                <p style="font-size:0.85rem;color:#555;line-height:1.6;margin:0;">
-                  完成匯款後，請前往「<a href="payment.html?order=${order.orderNo}" style="color:#B4532A;font-weight:700;text-decoration:underline;">匯款回報</a>」頁面填寫匯款資訊（帳號末五碼、匯款金額、匯款日期），方便我們快速核對出貨。
-                </p>
-              </div>
-
-              <div style="background:#E9F9EE;border:1px solid #06C755;border-radius:12px;padding:16px;margin-bottom:24px;text-align:left;">
-                <div style="font-weight:800;font-size:0.95rem;color:#047A36;margin-bottom:8px;">💬 加 LINE 通知我們，出貨更快！</div>
-                <p style="font-size:0.85rem;color:#555;line-height:1.6;margin:0 0 12px;">
-                  點「複製訂單內容」，再加入果然甜 LINE 官方帳號，把訂單內容貼給我們，小編會第一時間為您安排。
-                </p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <button onclick="copyOrderText(this)" style="padding:10px 18px;background:white;color:#047A36;border:2px solid #05873B;border-radius:50px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;">📋 複製訂單內容</button>
-                  <a href="${ORDER_SYNC.lineUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#05873B;color:white;border-radius:50px;font-size:0.9rem;font-weight:700;text-decoration:none;">💬 開啟 LINE 傳送訂單</a>
-                </div>
-              </div>
-
-              <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-                <a href="payment.html?order=${order.orderNo}" class="btn btn-primary">前往匯款回報</a>
-                <a href="products.html" class="btn btn-secondary">繼續選購</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function getDeliveryDate() {
-      const d = new Date();
-      d.setDate(d.getDate() + 3);
-      return `${d.getMonth() + 1}/${d.getDate()}（${['日','一','二','三','四','五','六'][d.getDay()]}）`;
+      window.scrollTo({ top: 0 });
     }
   </script>
   <!-- LINE 浮動按鈕 -->
