@@ -6,7 +6,7 @@
   <title>匯款回報 - 果然甜</title>
   <meta name="description" content="果然甜匯款回報頁面 — 完成匯款後請在此填寫匯款資訊，方便我們快速核對出貨。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
-  <link rel="stylesheet" href="src/css/style.css?v=25">
+  <link rel="stylesheet" href="src/css/style.css?v=26">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -112,18 +112,18 @@
             </div>
             <div class="form-group" style="margin-bottom:20px;">
               <label for="payName" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款人姓名 *</label>
-              <input type="text" id="payName" placeholder="請輸入匯款人姓名" required
+              <input type="text" id="payName" autocomplete="name" placeholder="請輸入匯款人姓名" required
                 style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
             </div>
             <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
               <div class="form-group" style="margin-bottom:20px;">
                 <label for="payLast5" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">帳號末五碼 *</label>
-                <input type="text" id="payLast5" placeholder="12345" maxlength="5" pattern="[0-9]{5}" required
+                <input type="text" id="payLast5" inputmode="numeric" autocomplete="off" title="請填 5 位數字" placeholder="12345" maxlength="5" pattern="[0-9]{5}" required
                   style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;letter-spacing:2px;font-weight:700;">
               </div>
               <div class="form-group" style="margin-bottom:20px;">
                 <label for="payAmount" style="display:block;font-weight:600;font-size:0.9rem;margin-bottom:8px;">匯款金額 *</label>
-                <input type="number" id="payAmount" placeholder="例如 850" required
+                <input type="number" inputmode="numeric" min="1" id="payAmount" placeholder="例如 850" required
                   style="width:100%;padding:12px 16px;border:2px solid #F5DDD0;border-radius:8px;font-size:0.95rem;outline:none;">
               </div>
             </div>
@@ -146,6 +146,7 @@
               送出匯款回報
             </button>
           </form>
+          <div id="payUndelivered"></div>
           <div id="paySuccess" style="display:none;text-align:center;padding:40px 20px;">
             <div style="font-size:3.5rem;margin-bottom:16px;">✅</div>
             <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:8px;">匯款回報已送出！</h3>
@@ -202,29 +203,10 @@
   </footer>
 
   <script src="src/js/data.js?v=13"></script>
-  <script src="src/js/cart.js?v=15"></script>
-  <script src="src/js/order-sync.js?v=5"></script>
+  <script src="src/js/cart.js?v=16"></script>
+  <script src="src/js/order-sync.js?v=6"></script>
+  <script src="src/js/checkout.js?v=1"></script>
   <script>
-    const BANK_ACCOUNT = '50679502654300';
-
-    function copyAccount(btn) {
-      const done = () => {
-        btn.textContent = '✅ 帳號已複製！';
-        setTimeout(() => { btn.textContent = '📋 複製帳號'; }, 2000);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(BANK_ACCOUNT).then(done);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = BANK_ACCOUNT;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        done();
-      }
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       const hamburger = document.getElementById('hamburger');
       const navMenu = document.getElementById('navMenu');
@@ -238,7 +220,9 @@
 
       // Pre-fill order number from URL
       const urlParams = new URLSearchParams(window.location.search);
-      const orderNo = urlParams.get('order');
+      // 網址沒帶訂單編號時，自動帶入這支手機上最近一筆待匯款訂單
+      const pending = latestPendingOrder();
+      const orderNo = urlParams.get('order') || (pending && pending.orderNo);
       if (orderNo) {
         document.getElementById('payOrderNo').value = orderNo;
         showOrderPreview(orderNo);
@@ -259,16 +243,20 @@
       });
     });
 
-    function showOrderPreview(orderNo) {
+    function findLocalOrder(orderNo) {
+      return Store.get('grt_orders', []).find(o => o.orderNo === orderNo);
+    }
+
+    function showOrderPreview(input) {
+      const orderNo = input.trim();
       const preview = document.getElementById('orderPreview');
-      const orders = JSON.parse(localStorage.getItem('grt_orders') || '[]');
-      const order = orders.find(o => o.orderNo === orderNo);
+      const order = findLocalOrder(orderNo);
 
       if (order) {
         preview.style.display = 'block';
         preview.innerHTML = `
           <div style="font-weight:700;margin-bottom:6px;color:#B4532A;">找到訂單</div>
-          收件人：${order.customer.name}<br>
+          收件人：${escapeHtml(order.customer.name)}<br>
           訂單金額：<strong>NT$ ${order.total.toLocaleString()}</strong><br>
           商品：${order.items.map(i => i.emoji + ' ' + i.name).join('、')}<br>
           狀態：${getStatusText(order.paymentStatus)}
@@ -277,7 +265,7 @@
         document.getElementById('payAmount').value = order.total;
       } else if (orderNo.length >= 6) {
         preview.style.display = 'block';
-        preview.innerHTML = '<span style="color:#B4532A;">找不到此訂單編號，請確認是否正確</span>';
+        preview.innerHTML = '這支手機上沒有這筆訂單的紀錄。如果是用別的裝置下單，確認編號無誤後照樣可以回報。';
       } else {
         preview.style.display = 'none';
       }
@@ -292,49 +280,66 @@
       return map[status] || status;
     }
 
-    function submitPayment() {
-      const orderNo = document.getElementById('payOrderNo').value.trim();
+    async function submitPayment() {
+      const form = document.getElementById('paymentForm');
+      if (form.dataset.sending) return;
+      form.dataset.sending = '1';
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      btn.textContent = '送出中，請稍候…';
+
+      const val = id => document.getElementById(id).value.trim();
+      const orderNo = val('payOrderNo');
       const paymentInfo = {
-        name: document.getElementById('payName').value.trim(),
-        last5: document.getElementById('payLast5').value.trim(),
-        amount: parseInt(document.getElementById('payAmount').value),
-        date: document.getElementById('payDate').value,
-        bank: document.getElementById('payBank').value.trim(),
-        note: document.getElementById('payNote').value.trim(),
+        name: val('payName'),
+        last5: val('payLast5'),
+        amount: parseInt(val('payAmount'), 10),
+        date: val('payDate'),
+        bank: val('payBank'),
+        note: val('payNote'),
         reportedAt: new Date().toISOString()
       };
+      const report = { orderNo: orderNo, ...paymentInfo };
 
-      // Update order in localStorage
-      const orders = JSON.parse(localStorage.getItem('grt_orders') || '[]');
+      // 更新這支手機上的訂單狀態，並留一份回報紀錄
+      const orders = Store.get('grt_orders', []);
       const order = orders.find(o => o.orderNo === orderNo);
-
       if (order) {
         order.paymentStatus = 'reported';
         order.paymentInfo = paymentInfo;
-        localStorage.setItem('grt_orders', JSON.stringify(orders));
+        Store.set('grt_orders', orders);
       }
+      Store.set('grt_payment_reports', Store.get('grt_payment_reports', []).concat(report));
 
-      // Also save to a separate payment reports list (for admin)
-      const reports = JSON.parse(localStorage.getItem('grt_payment_reports') || '[]');
-      reports.push({
-        orderNo: orderNo,
-        ...paymentInfo
+      const delivered = await ORDER_SYNC.deliver('payment', report);
+      form.style.display = 'none';
+      if (delivered) {
+        showPaymentSuccess(report);
+        return;
+      }
+      const box = document.getElementById('payUndelivered');
+      box.innerHTML = undeliveredHtml('匯款回報還沒傳到店家',
+        '可能是網路不穩。請先別關閉這個頁面，按「重新送出」再試一次；網路恢復後也會自動補送。',
+        ORDER_SYNC.buildPaymentMessage(report));
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.addEventListener('order-delivered', e => {
+        if (e.detail.type !== 'payment' || e.detail.payload.reportedAt !== report.reportedAt) return;
+        box.innerHTML = '';
+        showPaymentSuccess(report);
       });
-      localStorage.setItem('grt_payment_reports', JSON.stringify(reports));
+    }
 
-      // 匯款回報登記到 Google Sheet（背景送出）
-      ORDER_SYNC.send('payment', { orderNo: orderNo, ...paymentInfo });
-
-      // Show success
-      document.getElementById('paymentForm').style.display = 'none';
-      document.getElementById('paySuccess').style.display = 'block';
+    function showPaymentSuccess(report) {
+      const success = document.getElementById('paySuccess');
+      success.style.display = 'block';
       document.getElementById('paySuccessInfo').innerHTML = `
-        訂單編號：<strong>${orderNo}</strong><br>
-        匯款人：${paymentInfo.name}<br>
-        帳號末五碼：${paymentInfo.last5}<br>
-        匯款金額：NT$ ${paymentInfo.amount.toLocaleString()}<br>
-        匯款日期：${paymentInfo.date}
+        訂單編號：<strong>${escapeHtml(report.orderNo)}</strong><br>
+        匯款人：${escapeHtml(report.name)}<br>
+        帳號末五碼：${escapeHtml(report.last5)}<br>
+        匯款金額：NT$ ${report.amount.toLocaleString()}<br>
+        匯款日期：${escapeHtml(report.date)}
       `;
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   </script>
   <!-- LINE 浮動按鈕 -->
